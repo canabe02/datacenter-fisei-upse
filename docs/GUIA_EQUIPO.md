@@ -1,0 +1,98 @@
+# Guía Práctica del Equipo (AI-Ready) — Data Center UPSE (FACSISTEL)
+
+Bienvenido a la guía rápida del proyecto de **Administración de Data Center** (**UPSE — FACSISTEL — Desarrollo de Software, 5.º semestre**).
+
+Este documento está escrito en lenguaje sencillo para que **Javer Infante, Deivy Prudente, Cesar Guale y Carlos Bernabé** puedan entender el sistema en minutos, usar este repositorio junto con su **IDE con IA** durante las prácticas presenciales en el laboratorio y entregar evidencias limpias sin complicaciones con Git.
+
+---
+
+## 1. ¿Qué estamos construyendo? (Explicación con analogías simples)
+
+Imagina nuestro Data Center como un **edificio universitario con 4 oficinas especializadas** que trabajan conectadas dentro de la red interna `172.19.12.0/24` (bajo el dominio interno de laboratorio `fisei.local`). Como 4 servidores juntos consumirían mucha memoria en una sola PC, los repartimos en **2 computadoras físicas del laboratorio (Host 1 y Host 2)**, con la opción de usar una **laptop propia** como cliente de pruebas (o host de respaldo):
+
+| Oficina (Servidor VM) | IP | Host Físico | Analogía Sencilla | Estado |
+| :--- | :---: | :---: | :--- | :---: |
+| **`srv-web-01`**<br>*(Apache Proxy Inverso)* | `172.19.12.100` | **Host 1** | **La recepción del edificio:** atiende a todos los visitantes por la puerta principal (`:80`), entrega los folletos estáticos (la página web) y, cuando alguien pide datos de laboratorios (`/api`), consulta internamente a la oficina de atrás. | **Listo (Fase 1)** |
+| **`srv-app-02`**<br>*(Node.js + Express + PM2)* | `172.19.12.101` | **Host 1** | **La oficina interna de registros:** guarda el catálogo real de los 5 laboratorios (`LAB-01` a `LAB-05`) en el puerto `:3000`. Su puerta tiene llave (`firewalld`) y **solo deja entrar a la recepción** (`srv-web-01`). | **Listo (Fase 1)** |
+| **`srv-mail-03`**<br>*(Postfix + Dovecot)* | `172.19.12.102` | **Host 2** | **La oficina de correo interno:** reparte y guarda los correos internos de `fisei.local` (`soporte@`, `coordinacion@`, `estudiante1@`) y ayuda opcionalmente a traducir nombres (`dnsmasq` o `/etc/hosts`). | **Por hacer (Fase 2)** |
+| **`srv-mon-04`**<br>*(Zabbix Server + MariaDB)* | `172.19.12.103` | **Host 2** | **La sala de cámaras y alarmas 24/7:** vigila CPU, RAM, disco y si las demás oficinas están abiertas; si alguna se cae, dispara una alerta inmediata. | **Por hacer (Fase 3)** |
+
+> **¿Por qué esto es importante?** Si la oficina de registros (`srv-app-02`) se apaga por mantenimiento, la recepción (`srv-web-01`) **no cierra el edificio**: sigue mostrando la información institucional y avisa educadamente con una alerta (`Error HTTP 502`) que la consulta de laboratorios está temporalmente fuera de servicio.
+
+---
+
+## 2. Cómo usar este repositorio con tu IDE con IA (Sin tocar GitHub)
+
+**Regla de oro del equipo:** Únicamente **Carlos Bernabé** sube cambios a GitHub (`commit` y `push`). Tú **no necesitas crear ramas, hacer commits ni abrir Pull Requests**. Solo necesitas abrir el repositorio en modo lectura para que tu IA tenga todo el contexto real del proyecto.
+
+### Paso 1: Obtener el repositorio en tu equipo (elige una de las 2 opciones)
+
+- **Opción A — Sin instalar Git (la más rápida):**
+  1. Entra en GitHub al repositorio `https://github.com/canabe02/datacenter-fisei-upse`.
+  2. Haz clic en el botón verde **Code → Download ZIP**.
+  3. Descomprime el archivo ZIP en una carpeta de tu PC y abre esa carpeta en tu IDE con IA (VS Code, Cursor, Antigravity, Windsurf, etc.).
+
+- **Opción B — Si ya tienes Git instalado:**
+  ```powershell
+  git clone https://github.com/canabe02/datacenter-fisei-upse.git
+  ```
+  *(Cuando Carlos avise que actualizó la documentación, puedes refrescar tu copia con `git pull` dentro de la carpeta, o simplemente volver a descargar el ZIP.)*
+
+### Paso 2: Usa estos 3 prompts listos en tu IDE con IA
+
+Copia y pega el prompt que necesites en el chat de tu IDE con IA (con la carpeta del proyecto abierta):
+
+#### Prompt 1 — Entender todo el proyecto en lenguaje sencillo
+```text
+Lee los archivos en docs/ y revisa la estructura de apps/ e infrastructure/. Explícame en lenguaje sencillo y sin tecnicismos innecesarios cómo funciona este Data Center (Host 1 y Host 2), qué ya está terminado en la Fase 1 y qué parte nos falta completar en el laboratorio.
+```
+
+#### Prompt 2 — Pedir los comandos paso a paso para tu servidor en el Host 2
+```text
+Actúa como instructor de Linux en Rocky Linux 10.1 Minimal. Revisa docs/ARQUITECTURA.md, docs/OPERACION_Y_SEGURIDAD.md y las plantillas en infrastructure/. Dame una guía paso a paso con comandos listos para copiar y pegar por SSH usando el usuario admin y sudo para desplegar [ELIGE: srv-mail-03 (172.19.12.102) / srv-mon-04 (172.19.12.103)] en el Host 2, respetando SELinux Enforcing, root bloqueado y firewalld.
+```
+
+#### Prompt 3 — Diagnosticar un error en vivo en el laboratorio
+```text
+Estoy trabajando presencialmente en el laboratorio de Data Center (Rocky Linux 10.1 Minimal, red 172.19.12.0/24, usuario admin con sudo, SELinux Enforcing). Revisa docs/OPERACION_Y_SEGURIDAD.md y ayúdame a diagnosticar este error sin desactivar SELinux ni habilitar root. Aquí está el comando que ejecuté y la salida que obtuve:
+
+[PEGA AQUÍ TU COMANDO Y EL MENSAJE DE ERROR O LOG]
+```
+
+---
+
+## 3. Guía Rápida de Conexión SSH desde Windows PowerShell
+
+La ventana directa de VirtualBox no permite copiar y pegar cómodamente. Para trabajar más rápido y sin errores de escritura, conéctate a las VMs desde **Windows PowerShell** (en el mismo Host o desde tu laptop conectada a `172.19.12.0/24`):
+
+```powershell
+# Host 1 (Fase 1 — Operativo)
+ssh admin@172.19.12.100   # srv-web-01 (Apache + Proxy Inverso)
+ssh admin@172.19.12.101   # srv-app-02 (Node.js + Express + PM2)
+
+# Host 2 (Fases 2 y 3 — Cuando las VMs estén creadas)
+ssh admin@172.19.12.102   # srv-mail-03 (Postfix + Dovecot)
+ssh admin@172.19.12.103   # srv-mon-04 (Zabbix Server + MariaDB)
+```
+
+**Consejos rápidos en PowerShell:**
+- La primera vez que te conectes a una VM preguntará `Are you sure you want to continue connecting (yes/no)?` → escribe `yes` y presiona Enter.
+- Para **pegar** un comando copiado desde tu IDE con IA dentro de PowerShell, haz **clic derecho** en la ventana de PowerShell (o `Ctrl + Shift + V` en Windows Terminal).
+- Si necesitas subir un archivo de prueba a una VM, súbelo siempre a `/tmp/` (nunca directo a `/etc/` o `/var/www/html/`):
+  ```powershell
+  scp archivo_local.conf admin@172.19.12.102:/tmp/
+  ```
+  Luego, dentro de la sesión SSH, muévelo con `sudo mv /tmp/archivo_local.conf ...`.
+
+---
+
+## 4. Reparto Práctico Presencial y Entregables para Carlos
+
+| Integrante | Responsabilidad Presencial | Tareas Clave en Laboratorio | Qué entregar a Carlos (sin contraseñas) |
+| :--- | :--- | :--- | :--- |
+| **Carlos Bernabé** | **Coordinación, Host 1 y GitHub** | Mantener operativos `srv-web-01` (`.100`) y `srv-app-02` (`.101`), verificar cierre menor de Fase 1 (`app_error.log`/`app_access.log`, `nano`/`net-tools`, Snapshots) y centralizar todos los commits/pushes en GitHub. | Consolidación final del repositorio (`apps/`, `infrastructure/*.example`, `docs/`) y validación integral antes de la defensa. |
+| **Javer Infante** | **Correo Interno en Host 2 (`srv-mail-03`)** | Crear VM `.102` (Rocky Linux 10.1, Adaptador Puente, `nmcli`, `admin` + bloqueo `root`), instalar y configurar Postfix (`:25`) + Dovecot (`:143`) para `fisei.local`, crear buzones (`soporte@`, `coordinacion@`, `estudiante1@`) y configurar `dnsmasq` opcional o `/etc/hosts`. | 1. Captura de `systemctl status postfix dovecot` activos.<br>2. Captura de envío/recepción interna entre cuentas `fisei.local`.<br>3. Captura de `firewall-cmd --list-all` y `passwd -S root` (`L`).<br>4. Archivos de configuración **sanitizados** (sin claves) para actualizar `.example`. |
+| **Deivy Prudente** | **Monitoreo Zabbix en Host 2 (`srv-mon-04`)** | Crear VM `.103` (Rocky Linux 10.1, Adaptador Puente, `nmcli`, `admin` + bloqueo `root`), instalar Zabbix Server + MariaDB, desplegar Zabbix Agent (`:10050`) en `.100`, `.101` y `.102`, y configurar gráficos/alertas (*triggers*) de CPU, RAM, disco y puerto `:3000` / `/api/estado`. | 1. Captura del dashboard web `http://172.19.12.103/zabbix` mostrando hosts en verde.<br>2. Captura de alerta disparada al simular caída de `fisei-api`.<br>3. Captura de `firewall-cmd --list-all` en `.103` y agentes.<br>4. Plantilla `zabbix_agentd.conf` sanitizada (sin PSK/claves). |
+| **Cesar Guale** | **Pruebas de Cliente / Laptop y Evidencias** | Desde la laptop o equipo cliente en `172.19.12.0/24`, ejecutar pruebas de usuario real: carga de `http://172.19.12.100/` (y `portal.fisei.local`), filtros de `LAB-01`–`LAB-05`, prueba de caída `HTTP 502` (`pm2 stop`), prueba de bloqueo directo de `http://172.19.12.101:3000/api/estado` y pruebas de conectividad Host 1 ↔ Host 2. | 1. Captura del portal operativo mostrando telemetría y 5 laboratorios.<br>2. Captura de la alerta visual **Error HTTP 502** con el portal estático intacto.<br>3. Captura del bloqueo de `curl` al puerto `:3000` desde cliente externo.<br>4. Carpeta ordenada con todas las evidencias verificadas para el informe final. |
+
+> **Recordatorio de seguridad al compartir evidencias:** antes de enviar cualquier captura o archivo de texto a Carlos, verifica que **no muestre contraseñas reales, tokens ni llaves privadas**.
