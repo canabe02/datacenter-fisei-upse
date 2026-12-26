@@ -1,0 +1,25 @@
+# ==============================================================================
+# ESTADO: FASE PLANIFICADA (PENDIENTE DE DESPLIEGUE)
+# PLANTILLA SANITIZADA — srv-mon-04 (Agente Zabbix para nodos del Data Center)
+# Sistema Operativo: Rocky Linux 10.1 Minimal | Servidor Zabbix: 172.19.12.103
+# Destino futuro en nodos monitoreados: /etc/zabbix/zabbix_agentd.conf
+# ==============================================================================
+
+PidFile=/run/zabbix/zabbix_agentd.pid
+LogFile=/var/log/zabbix/zabbix_agentd.log
+LogFileSize=10
+
+# Dirección del servidor Zabbix (srv-mon-04)
+Server=172.19.12.103
+ServerActive=172.19.12.103
+
+# Identificador único del host monitoreado (ej. srv-web-01, srv-app-02, srv-mail-03)
+Hostname=<HOSTNAME_DEL_NODO>
+
+# Cifrado opcional PSK (no guardar claves reales en el repositorio)
+# TLSConnect=psk
+# TLSAccept=psk
+# TLSPSKIdentity=<PSK_IDENTITY_DEL_NODO>
+# TLSPSKFile=/etc/zabbix/<ARCHIVO_PSK>.psk
+
+Include=/etc/zabbix/zabbix_agentd.d/*.conf

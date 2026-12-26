@@ -1,0 +1,29 @@
+# ==============================================================================
+# PLANTILLA SANITIZADA — srv-web-01 (Apache HTTP Server / Proxy Inverso)
+# Sistema Operativo: Rocky Linux 10.1 Minimal | Red interna: 172.19.12.0/24
+# Destino en servidor: /etc/httpd/conf.d/portal-fisei.conf
+#
+# Prerrequisito SELinux en Rocky Linux 10.1 Minimal:
+#   sudo setsebool -P httpd_can_network_connect 1
+# ==============================================================================
+
+<VirtualHost *:80>
+    ServerName portal.fisei.local
+    DocumentRoot /var/www/html
+
+    # Registro de actividad y errores de la aplicación web
+    ErrorLog /var/log/httpd/app_error.log
+    CustomLog /var/log/httpd/app_access.log combined
+
+    # Proxy inverso hacia srv-app-02 (Node.js + Express gestionado con PM2)
+    ProxyPreserveHost On
+    ProxyTimeout 10
+    ProxyPass /api http://172.19.12.101:3000/api
+    ProxyPassReverse /api http://172.19.12.101:3000/api
+
+    <Directory "/var/www/html">
+        Options -Indexes +FollowSymLinks
+        AllowOverride None
+        Require all granted
+    </Directory>
+</VirtualHost>

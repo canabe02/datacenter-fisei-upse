@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FISEI — Portal de Servicios Internos | UPSE</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="7" rx="1.5"></rect>
+            <rect x="2" y="14" width="20" height="7" rx="1.5"></rect>
+            <circle cx="6" cy="6.5" r="0.8" fill="currentColor"></circle>
+            <circle cx="6" cy="17.5" r="0.8" fill="currentColor"></circle>
+            <line x1="10" y1="6.5" x2="18" y2="6.5"></line>
+            <line x1="10" y1="17.5" x2="18" y2="17.5"></line>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-meta">
+            <span class="badge-domain">portal.fisei.local</span>
+            <span class="badge-env">Red Interna UPSE</span>
+          </div>
+          <h1>Facultad de Sistemas e Informática (FISEI) — Portal de Servicios Internos</h1>
+          <p class="brand-subtitle">Universidad Estatal Península de Santa Elena &middot; Gestión de Laboratorios y Servicios Académicos</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#informacion-institucional">Carreras y Horarios</a>
+        <a href="#estado-servidor">Estado SRV-APP</a>
+        <a href="#laboratorios">Laboratorios</a>
+        <a href="#directorio-interno">Directorio Interno</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Alerta de degradación elegante ante caídas de SRV-APP (502 / 503 / Timeout) -->
+    <section id="alerta-sistema" class="system-alert hidden" role="alert" aria-live="assertive">
+      <div class="alert-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </div>
+      <div class="alert-body">
+        <h2 id="alerta-titulo" class="alert-title">Incidencia en el Servidor de Aplicaciones</h2>
+        <p id="alerta-detalle" class="alert-detail">La información institucional estática del portal permanece disponible con normalidad.</p>
+      </div>
+    </section>
+
+    <!-- Sección institucional estática: Carreras y Horarios -->
+    <section id="informacion-institucional" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>Información Institucional FISEI</h2>
+          <p class="section-subtitle">Oferta académica de grado y horarios de operación interna en el campus matriz UPSE.</p>
+        </div>
+      </div>
+
+      <div class="institutional-grid">
+        <article class="card career-card">
+          <div class="card-tag">Carrera de Grado</div>
+          <h3>Ingeniería en Software</h3>
+          <p>
+            Formación orientada al diseño arquitectónico, desarrollo de aplicaciones empresariales,
+            aseguramiento de calidad, ingeniería de requisitos y despliegue en entornos de producción.
+          </p>
+          <ul class="detail-list">
+            <li><strong>Modalidad:</strong> Presencial (Jornadas Matutina y Vespertina)</li>
+            <li><strong>Énfasis práctico:</strong> Laboratorios de Desarrollo, Bases de Datos y DevOps</li>
+          </ul>
+        </article>
+
+        <article class="card career-card">
+          <div class="card-tag">Carrera de Grado</div>
+          <h3>Tecnologías de la Información</h3>
+          <p>
+            Formación enfocada en administración de infraestructura tecnológica, redes convergentes,
+            virtualización de servidores, ciberseguridad y continuidad operativa de centros de datos.
+          </p>
+          <ul class="detail-list">
+            <li><strong>Modalidad:</strong> Presencial (Jornadas Matutina y Nocturna)</li>
+            <li><strong>Énfasis práctico:</strong> Redes, Virtualización, Linux Empresarial y Seguridad</li>
+          </ul>
+        </article>
+
+        <article class="card schedule-card">
+          <div class="card-tag">Operación Académica</div>
+          <h3>Horarios Institucionales</h3>
+          <dl class="schedule-list">
+            <div class="schedule-row">
+              <dt>Atención Administrativa</dt>
+              <dd>Lunes a Viernes &middot; 08:00 – 17:00</dd>
+            </div>
+            <div class="schedule-row">
+              <dt>Laboratorios de Cómputo</dt>
+              <dd>Lunes a Viernes &middot; 07:30 – 21:00</dd>
+            </div>
+            <div class="schedule-row">
+              <dt>Prácticas Libres y Tutorías</dt>
+              <dd>Sábados &middot; 08:00 – 13:00</dd>
+            </div>
+            <div class="schedule-row">
+              <dt>Mesa de Soporte Técnico</dt>
+              <dd>Lunes a Viernes &middot; 08:00 – 18:00</dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sección dinámica 1: Estado del Servidor de Aplicaciones (srv-app-02) -->
+    <section id="estado-servidor" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>Estado del Servidor de Aplicaciones</h2>
+          <p class="section-subtitle">Consulta en tiempo real de salud y recursos del nodo backend a través del proxy inverso Apache.</p>
+        </div>
+        <div class="section-actions">
+          <button id="btn-verificar-estado" type="button" class="btn btn-primary">
+            Verificar Estado del Servidor
+          </button>
+        </div>
+      </div>
+
+      <div class="card telemetry-card">
+        <div class="telemetry-grid">
+          <div class="metric-item">
+            <span class="metric-label">Estado Operativo</span>
+            <div class="metric-value-row">
+              <span id="estado-indicador" class="status-pill status-neutral">Sin verificar</span>
+            </div>
+          </div>
+
+          <div class="metric-item">
+            <span class="metric-label">Servidor / Puerto</span>
+            <p id="estado-servidor-nombre" class="metric-value tabular">—</p>
+          </div>
+
+          <div class="metric-item">
+            <span class="metric-label">Memoria Usada</span>
+            <p id="estado-memoria" class="metric-value tabular">—</p>
+          </div>
+
+          <div class="metric-item">
+            <span class="metric-label">Tiempo Activo (Uptime)</span>
+            <p id="estado-uptime" class="metric-value tabular">—</p>
+          </div>
+        </div>
+
+        <div class="telemetry-footer">
+          <span id="estado-servicio-texto" class="meta-text">Servicio: API Laboratorios FISEI</span>
+          <span id="estado-timestamp" class="meta-text tabular">Última verificación: pendiente</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección dinámica 2: Disponibilidad de Laboratorios -->
+    <section id="laboratorios" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>Disponibilidad de Laboratorios FISEI</h2>
+          <p class="section-subtitle">Inventario operativo en vivo y capacidad disponible por laboratorio académico.</p>
+        </div>
+      </div>
+
+      <div class="card labs-card">
+        <div class="toolbar">
+          <div class="toolbar-controls">
+            <div class="filter-group">
+              <label for="filtro-estado">Filtrar por estado:</label>
+              <select id="filtro-estado" class="select-control" aria-label="Filtrar laboratorios por estado">
+                <option value="Todos">Todos</option>
+                <option value="Disponible">Disponible</option>
+                <option value="Ocupado">Ocupado</option>
+                <option value="Mantenimiento">Mantenimiento</option>
+              </select>
+            </div>
+
+            <button id="btn-actualizar-datos" type="button" class="btn btn-primary">
+              Actualizar Datos
+            </button>
+          </div>
+
+          <div class="api-links" aria-label="Enlaces directos a la API">
+            <span class="api-links-label">Endpoints JSON:</span>
+            <a href="/api/estado" target="_blank" rel="noopener noreferrer" class="api-link">/api/estado</a>
+            <a href="/api/datos" target="_blank" rel="noopener noreferrer" class="api-link">/api/datos</a>
+          </div>
+        </div>
+
+        <div class="table-meta-bar">
+          <span id="labs-resumen" class="meta-text">Consultando catálogo de laboratorios...</span>
+          <span id="labs-timestamp" class="meta-text tabular"></span>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="labs-table">
+            <thead>
+              <tr>
+                <th scope="col">Código</th>
+                <th scope="col">Laboratorio</th>
+                <th scope="col">Edificio</th>
+                <th scope="col">Software Principal</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Disponibilidad de Equipos</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-laboratorios-body">
+              <tr>
+                <td colspan="6" class="table-empty">Cargando información de laboratorios...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección estática: Directorio de Servicios Internos y Monitoreo Zabbix -->
+    <section id="directorio-interno" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>Directorio de Servicios Internos</h2>
+          <p class="section-subtitle">Canales institucionales de correo interno y referencia del sistema de supervisión del Data Center.</p>
+        </div>
+      </div>
+
+      <div class="directory-grid">
+        <article class="card directory-card">
+          <h3>Cuentas de Correo Institucional Interno</h3>
+          <p class="card-intro">Comunicaciones internas gestionadas dentro del dominio local <strong>fisei.local</strong>.</p>
+          <ul class="contact-list">
+            <li class="contact-item">
+              <div>
+                <span class="contact-role">Mesa de Ayuda y Soporte Técnico</span>
+                <p class="contact-desc">Atención de incidencias en laboratorios, red interna y acceso a plataformas.</p>
+              </div>
+              <a href="mailto:soporte@fisei.local" class="contact-email">soporte@fisei.local</a>
+            </li>
+            <li class="contact-item">
+              <div>
+                <span class="contact-role">Coordinación Académica FISEI</span>
+                <p class="contact-desc">Reserva de laboratorios, programación de prácticas y trámites estudiantiles.</p>
+              </div>
+              <a href="mailto:coordinacion@fisei.local" class="contact-email">coordinacion@fisei.local</a>
+            </li>
+            <li class="contact-item">
+              <div>
+                <span class="contact-role">Cuenta Estudiantil de Pruebas</span>
+                <p class="contact-desc">Buzón de validación para prácticas de servicios internos y mensajería local.</p>
+              </div>
+              <a href="mailto:estudiante1@fisei.local" class="contact-email">estudiante1@fisei.local</a>
+            </li>
+          </ul>
+        </article>
+
+        <article class="card zabbix-card" aria-label="Información de monitoreo Zabbix">
+          <div class="zabbix-header">
+            <span class="card-tag">Supervisión Continua</span>
+            <span class="zabbix-badge">Zabbix Monitoring</span>
+          </div>
+          <h3>Monitoreo de Infraestructura con Zabbix</h3>
+          <p>
+            Los servicios del Data Center virtualizado de la FISEI se encuentran bajo supervisión permanente
+            mediante <strong>Zabbix</strong> para asegurar la disponibilidad y detección temprana de fallos.
+          </p>
+          <ul class="detail-list">
+            <li><strong>Proxy Web (srv-web-01):</strong> verificación HTTP del portal estático y estado del servicio Apache.</li>
+            <li><strong>Servidor de Aplicaciones (srv-app-02):</strong> monitoreo del puerto 3000, endpoint <code>/api/estado</code> y memoria del proceso Node.js.</li>
+            <li><strong>Alertamiento operativo:</strong> registro de caídas, latencia anormal y uso de CPU, RAM y almacenamiento.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-primary">Infraestructura Virtualizada — Administración de Data Center | UPSE</p>
+      <p class="footer-secondary">Portal Institucional FISEI &middot; portal.fisei.local</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

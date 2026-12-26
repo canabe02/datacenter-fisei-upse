@@ -1,0 +1,13 @@
+{
+  "name": "fisei-api-laboratorios",
+  "version": "1.0.0",
+  "description": "API resiliente de laboratorios FISEI — UPSE para despliegue en srv-app-02",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
