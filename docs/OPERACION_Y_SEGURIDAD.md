@@ -53,27 +53,28 @@ Las prácticas de endurecimiento, disponibilidad y diagnóstico aplicadas en los
 
 Al estar `root` bloqueado, los archivos se transfieren desde PowerShell (u otro equipo cliente) a `/tmp/` usando `scp` con `admin`, y luego se mueven con `sudo` a su destino final.
 
-### 3.1 Despliegue del Portal Web en `srv-web-01` (`172.19.12.100`)
-1. **Copiar archivos estáticos hacia `/tmp/`:**
+### 3.1 Despliegue del Portal Web v2 en `srv-web-01` (`172.19.12.100`)
+1. **Copiar los 6 archivos estáticos de Portal v2 hacia `/tmp/`:**
    ```bash
-   scp apps/web-portal/index.html apps/web-portal/styles.css apps/web-portal/app.js admin@172.19.12.100:/tmp/
+   scp apps/web-portal/index.html apps/web-portal/laboratorios.html apps/web-portal/estado.html apps/web-portal/soporte.html apps/web-portal/styles.css apps/web-portal/app.js admin@172.19.12.100:/tmp/
    ```
-2. **Publicar en `/var/www/html`, restaurar SELinux y recargar Apache:**
+2. **Publicar en `/var/www/html`, asignar propietario `apache:apache`, restaurar SELinux y recargar Apache:**
    ```bash
-   sudo mv /tmp/index.html /tmp/styles.css /tmp/app.js /var/www/html/
-   sudo chown root:root /var/www/html/index.html /var/www/html/styles.css /var/www/html/app.js
-   sudo chmod 644 /var/www/html/index.html /var/www/html/styles.css /var/www/html/app.js
+   sudo mv /tmp/index.html /tmp/laboratorios.html /tmp/estado.html /tmp/soporte.html /tmp/styles.css /tmp/app.js /var/www/html/
+   sudo chown apache:apache /var/www/html/*.html /var/www/html/styles.css /var/www/html/app.js
+   sudo chmod 644 /var/www/html/*.html /var/www/html/styles.css /var/www/html/app.js
    sudo restorecon -Rv /var/www/html
    sudo httpd -t
    sudo systemctl reload httpd
    ```
 
-### 3.2 Despliegue de la API en `srv-app-02` (`172.19.12.101`)
-1. **Copiar archivos de la API hacia `/tmp/`:**
+### 3.2 Despliegue de la API v2 en `srv-app-02` (`172.19.12.101`)
+1. **Copiar archivos de la API v2 hacia `/tmp/`:**
    ```bash
    scp apps/api-backend/package.json apps/api-backend/package-lock.json apps/api-backend/server.js admin@172.19.12.101:/tmp/
    ```
-2. **Instalar dependencias y reiniciar con PM2 bajo `admin`:**
+2. **Instalar dependencias, garantizar permisos `admin:admin` y reiniciar con PM2:**
+   > **Permiso necesario para persistencia JSON:** `/opt/fisei-api` debe pertenecer a `admin:admin` (`chown -R admin:admin /opt/fisei-api`) para que el proceso PM2 ejecutado como `admin` pueda crear automáticamente el directorio `data/` y escribir `/opt/fisei-api/data/registros.json` sin usar `root`.
    ```bash
    sudo mkdir -p /opt/fisei-api
    sudo mv /tmp/package.json /tmp/package-lock.json /tmp/server.js /opt/fisei-api/
@@ -83,6 +84,7 @@ Al estar `root` bloqueado, los archivos se transfieren desde PowerShell (u otro 
    pm2 restart fisei-api || pm2 start server.js --name fisei-api
    pm2 save
    sudo systemctl status pm2-admin.service --no-pager
+   ls -la /opt/fisei-api/data/registros.json
    ```
 
 ---
@@ -156,7 +158,31 @@ curl -i http://172.19.12.100/api/ruta-inexistente
    pm2 status
    ```
 
-### 5.5 Verificación Rápida de Hardening Base
+### 5.5 Pruebas Funcionales v2 y Persistencia tras Reinicio de PM2
+Ejecutar una vez desplegado Portal/API v2 en Host 1:
+
+```bash
+# 1. Crear reserva válida en LAB-01 (Disponible) -> esperado HTTP 201
+curl -i -X POST http://172.19.12.100/api/reservas \
+  -H "Content-Type: application/json" \
+  -d '{"laboratorio_codigo":"LAB-01","solicitante":"Prueba Lab","correo":"estudiante1@fisei.local","fecha":"2026-12-28","horario":"08:00 - 10:00","motivo":"Validación de reserva en laboratorio"}'
+
+# 2. Intentar reserva en LAB-05 (Mantenimiento) -> esperado HTTP 400
+curl -i -X POST http://172.19.12.100/api/reservas \
+  -H "Content-Type: application/json" \
+  -d '{"laboratorio_codigo":"LAB-05","solicitante":"Prueba Lab","correo":"estudiante1@fisei.local","fecha":"2026-12-28","horario":"10:00 - 12:00","motivo":"Intento sobre mantenimiento"}'
+
+# 3. Crear ticket de mesa de ayuda -> esperado HTTP 201
+curl -i -X POST http://172.19.12.100/api/tickets \
+  -H "Content-Type: application/json" \
+  -d '{"solicitante":"Prueba Lab","correo":"soporte@fisei.local","categoria":"Laboratorio","prioridad":"Media","asunto":"Prueba de mesa de ayuda","descripcion":"Verificación de registro de ticket desde API v2."}'
+```
+
+- **Validación de persistencia en `srv-app-02`:**
+  1. Confirmar que `/opt/fisei-api/data/registros.json` fue creado automáticamente y contiene la reserva y ticket registrados.
+  2. Reiniciar el servicio con `pm2 restart fisei-api` y consultar `curl -s http://172.19.12.100/api/reservas` y `curl -s http://172.19.12.100/api/tickets` para verificar que los registros persisten intactos.
+
+### 5.6 Verificación Rápida de Hardening Base
 ```bash
 sudo passwd -S root                     # Debe indicar estado 'L' (locked)
 sudo sshd -T | grep -i permitrootlogin  # Debe mostrar 'permitrootlogin no'

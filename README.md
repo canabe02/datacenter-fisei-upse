@@ -4,6 +4,8 @@ Proyecto académico de **Administración de Data Center** — **Universidad Esta
 
 Despliega un Data Center virtualizado multinivel (*n-tier*) sobre **Oracle VirtualBox** y **Rocky Linux 10.1 Minimal** en la subred de laboratorio `172.19.12.0/24` (Adaptador Puente con IPv4 estática mediante `nmcli`), conservando **`fisei.local`** como nombre de dominio interno de laboratorio.
 
+> **Estado Actual del Proyecto:** **Portal/API v2 listo y validado en repositorio; despliegue presencial en Host 1 pendiente para la próxima sesión de laboratorio** (actualmente `srv-web-01` y `srv-app-02` ejecutan la versión base v1 en el laboratorio).
+>
 > **Base de conocimiento centralizada y AI-Ready:** Este repositorio es gestionado de forma centralizada por **Carlos Bernabé** y está estructurado para que cualquier integrante del equipo (**Javer Infante**, **Deivy Prudente** y **Cesar Guale**) pueda abrirlo en su IDE con IA como guía paso a paso durante las prácticas presenciales.
 > - **Punto de inicio para el equipo e IA:** [`docs/GUIA_EQUIPO.md`](docs/GUIA_EQUIPO.md)
 > - **Índice completo de documentación técnica:** [`docs/README.md`](docs/README.md)
@@ -14,8 +16,8 @@ El laboratorio utiliza **2 equipos físicos (Hosts)** para alojar las 4 máquina
 
 | Host Físico | Nodo | IP Laboratorio | Rol / Servicios | Estado |
 | :--- | :--- | :---: | :--- | :---: |
-| **Host 1** | `srv-web-01` | `172.19.12.100` | Apache HTTP Server (`httpd`, `:80`) — Portal estático (`/var/www/html`), Proxy Inverso `/api`, logs dedicados y SELinux *Enforcing* | **Completado (Fase 1)** |
-| **Host 1** | `srv-app-02` | `172.19.12.101` | Node.js + Express (`:3000`) con **PM2** bajo `admin` (`pm2-admin.service`) + `firewalld` rich-rule solo desde `.100` | **Completado (Fase 1)** |
+| **Host 1** | `srv-web-01` | `172.19.12.100` | Apache HTTP Server (`httpd`, `:80`) — Portal estático de 4 vistas en `/var/www/html` (`index.html`, `laboratorios.html`, `estado.html`, `soporte.html`), Proxy Inverso `/api`, logs dedicados y SELinux *Enforcing* | **Base v1 en lab / v2 lista en repo** |
+| **Host 1** | `srv-app-02` | `172.19.12.101` | Node.js + Express (`:3000`) con **PM2** bajo `admin` (`pm2-admin.service`), telemetría `os`, `/api/reservas`, `/api/tickets` (persistencia ligera JSON) + `firewalld` rich-rule solo desde `.100` | **Base v1 en lab / v2 lista en repo** |
 | **Host 2** | `srv-mail-03` | `172.19.12.102` | Postfix (`:25`) + Dovecot (`:143`) para `fisei.local`; DNS `dnsmasq` opcional o `/etc/hosts` | **Pendiente (Fase 2)** |
 | **Host 2** | `srv-mon-04` | `172.19.12.103` | Zabbix Server + MariaDB y despliegue de Zabbix Agent (`:10050`) en los demás nodos | **Pendiente (Fase 3)** |
 
@@ -24,27 +26,27 @@ El laboratorio utiliza **2 equipos físicos (Hosts)** para alojar las 4 máquina
 ```text
 .
 ├── apps/
-│   ├── web-portal/          # Portal institucional estático (HTML5, CSS3, JS vanilla, 100 % offline)
-│   └── api-backend/         # API REST resiliente en Node.js + Express (0.0.0.0:3000)
+│   ├── web-portal/          # Portal v2 de 4 vistas (index, laboratorios, estado, soporte) 100 % offline
+│   └── api-backend/         # API REST resiliente Node.js + Express (0.0.0.0:3000, telemetría os, reservas y tickets)
 ├── infrastructure/
 │   ├── srv-web-01/          # Plantilla Apache VirtualHost + ProxyPass + logs dedicados (.example)
 │   ├── srv-app-02/          # Plantillas PM2 y .env (.example)
 │   ├── srv-mail-03/         # Plantillas Postfix y Dovecot — fase planificada (.example)
-│   └── srv-mon-04/          # Plantilla Zabbix Agent — fase planificada (.example)
+│   └── srv-mon-04/         # Plantilla Zabbix Agent — fase planificada (.example)
 ├── docs/
 │   ├── README.md            # Índice navegable de la documentación
 │   ├── GUIA_EQUIPO.md       # Guía didáctica AI-Ready, prompts, SSH en PowerShell y reparto presencial
 │   ├── ARQUITECTURA.md      # Topología de 2 Hosts físicos, flujo de red y decisiones técnicas
 │   ├── PLANIFICACION.md     # Fases, checklists, reparto de los 4 integrantes y gestión centralizada
 │   └── OPERACION_Y_SEGURIDAD.md # Hardening (ISO 27001/27002, 20000-1, 27035-1), despliegue y pruebas
-├── .gitignore               # Exclusiones de seguridad (node_modules, secretos, notas locales)
+├── .gitignore               # Exclusiones de seguridad (node_modules, data/, secretos, notas locales)
 └── README.md
 ```
 
-## Características Principales (Fase 1 Operativa)
+## Características Principales (Portal y API v2 en Repositorio)
 
-- **Portal Web (`apps/web-portal/`):** HTML5, CSS3 y JavaScript vanilla puro (sin frameworks, compiladores ni CDNs externas), consumo exclusivo por rutas relativas (`/api/estado` y `/api/datos`), timeout de **4 segundos** con `AbortController` y degradación elegante ante `HTTP 502` / `503`.
-- **API Backend (`apps/api-backend/`):** Express en `0.0.0.0:3000` con `x-powered-by` deshabilitado, límite JSON `10kb`, `Cache-Control: no-store`, validación de integridad al arranque del catálogo `LAB-01`–`LAB-05` y manejadores globales `uncaughtException` / `unhandledRejection`.
+- **Portal Web (`apps/web-portal/`):** 4 vistas independientes (`index.html`, `laboratorios.html`, `estado.html`, `soporte.html`) en HTML5, CSS3 y JavaScript vanilla puro (sin frameworks, compiladores ni CDNs externas), barra *sticky* compartida, consumo exclusivo por rutas relativas (`/api/...`), timeout de **4 segundos** con `AbortController` y degradación elegante ante `HTTP 502` / `503`.
+- **API Backend (`apps/api-backend/`):** Express en `0.0.0.0:3000` con `x-powered-by` deshabilitado, límite JSON `10kb`, `Cache-Control: no-store`, validación de integridad del catálogo `LAB-01`–`LAB-05`, telemetría del nodo con `os` (`memoria_total_mb`, `memoria_libre_mb`, `cpu_nucleos`), endpoints `GET/POST /api/reservas` y `GET/POST /api/tickets` con persistencia ligera en `data/registros.json` (excluido de Git) y manejadores globales `uncaughtException` / `unhandledRejection`.
 - **Hardening base:** administración únicamente con `admin` (grupo `wheel` + `sudo`), cuenta `root` bloqueada por SSH y consola local, SELinux *Enforcing* (`httpd_can_network_connect=1`) y `firewalld` con *rich-rule* aislando el puerto `3000/TCP`.
 
 ## Política de Seguridad del Repositorio

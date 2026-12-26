@@ -12,14 +12,14 @@
 
 | Fase | Host Físico | Alcance Principal | Nodos | Estado Actual |
 | :--- | :---: | :--- | :--- | :---: |
-| **Fase 1** | **Host 1** | Aprovisionamiento Rocky Linux 10.1 Minimal, red puente `172.19.12.0/24` (`nmcli`), hardening (`admin` + bloqueo `root`), Apache Proxy Inverso `/api` (`srv-web-01`), API Node.js + PM2 (`srv-app-02`), aislamiento `firewalld` y tolerancia a fallos `502`. | `srv-web-01`, `srv-app-02` | **Completada** *(verificaciones menores de cierre)* |
+| **Fase 1** | **Host 1** | Aprovisionamiento Rocky Linux 10.1 Minimal, red puente `172.19.12.0/24` (`nmcli`), hardening (`admin` + bloqueo `root`), Apache Proxy Inverso `/api` (`srv-web-01`), API Node.js + PM2 (`srv-app-02`), aislamiento `firewalld`, tolerancia `502` y actualización Portal/API v2. | `srv-web-01`, `srv-app-02` | **Base v1 en lab / v2 en repo** *(despliegue v2 pendiente en Host 1)* |
 | **Fase 2** | **Host 2** | Servidor de correo interno Postfix (`25/TCP`) + Dovecot (`143/TCP`) para el dominio `fisei.local` y resolución interna de nombres (`dnsmasq` opcional o `/etc/hosts`). | `srv-mail-03` | **Planificada / Pendiente** |
 | **Fase 3** | **Host 2** | Servidor de monitoreo centralizado Zabbix Server + MariaDB (`srv-mon-04`) y despliegue de Zabbix Agent (`10050/TCP`) en los demás nodos para CPU, RAM, disco, puertos y alertas (*triggers*). | `srv-mon-04` + agentes en `.100`–`.102` | **Planificada / Pendiente** |
 | **Fase 4** | **Host 1 + Host 2 + Laptop** | Pruebas integrales inter-host (portal, correo, caída controlada `502`, bloqueo `:3000` y alertas Zabbix), consolidación documental y defensa académica final. | Todos (`srv-web-01` a `srv-mon-04`) | **Planificada / Pendiente** |
 
 ```mermaid
 flowchart LR
-    F1["Fase 1 — Host 1\nsrv-web-01 + srv-app-02\n[COMPLETADA]"]
+    F1["Fase 1 — Host 1\nBase v1 Operativa / v2 en Repo\n[DESPLIEGUE v2 PENDIENTE]"]
     F2["Fase 2 — Host 2\nsrv-mail-03 (Correo)\n[PENDIENTE]"]
     F3["Fase 3 — Host 2\nsrv-mon-04 (Zabbix)\n[PENDIENTE]"]
     F4["Fase 4 — Integración\nPruebas + Defensa Final\n[PENDIENTE]"]
@@ -31,18 +31,26 @@ flowchart LR
 
 ## 2. Lista de Verificación (*Checklist*) de Entregables por Fase
 
-### Fase 1 — Host 1: Web Proxy y Servidor de Aplicaciones (**Completada**)
+### Fase 1 — Host 1: Web Proxy y Servidor de Aplicaciones
+
+#### [Completado en Laboratorio — Base v1]
 - [x] VMs `srv-web-01` (`172.19.12.100`) y `srv-app-02` (`172.19.12.101`) sobre Rocky Linux 10.1 Minimal (2 vCPU, 2 GB RAM, 20 GB disco) en VirtualBox con Adaptador Puente e IPv4 estática vía `nmcli`.
 - [x] Hardening base: usuario `admin` en grupo `wheel` con `sudo`; cuenta `root` bloqueada por SSH (`PermitRootLogin no`) y consola local (`passwd -l root`, estado `L`).
-- [x] `srv-web-01`: Apache (`httpd`) en `:80/TCP`, portal estático en `/var/www/html`, Proxy Inverso `/api` hacia `172.19.12.101:3000/api` y SELinux *Enforcing* con `httpd_can_network_connect=1`.
-- [x] `srv-app-02`: API Node.js + Express en `/opt/fisei-api`, gestionada con PM2 bajo `admin` (`pm2-admin.service` en `systemd`) y protegida con `firewalld` *rich-rule* permitiendo `3000/TCP` únicamente desde `172.19.12.100`.
-- [x] Prueba de degradación elegante validada: detención de `fisei-api` muestra alerta `HTTP 502` manteniendo funcional el portal estático.
-- [x] Repositorio centralizado y *AI-Ready* inicializado en GitHub (`main`) con `apps/`, `infrastructure/` (`.example`) y `docs/`.
+- [x] `srv-web-01`: Apache (`httpd`) en `:80/TCP`, portal base v1 en `/var/www/html`, Proxy Inverso `/api` hacia `172.19.12.101:3000/api` y SELinux *Enforcing* con `httpd_can_network_connect=1`.
+- [x] `srv-app-02`: API base v1 Node.js + Express en `/opt/fisei-api`, gestionada con PM2 bajo `admin` (`pm2-admin.service` en `systemd`) y protegida con `firewalld` *rich-rule* permitiendo `3000/TCP` únicamente desde `172.19.12.100`.
+- [x] Prueba de degradación elegante base v1 validada (`HTTP 502` manteniendo funcional el portal estático).
+- [x] Verificar utilidades básicas (`nano` y `net-tools`) y Snapshot inicial de base v1.
 
-**Verificaciones menores de cierre de Fase 1 (en laboratorio sobre Host 1):**
-- [ ] Confirmar en vivo la escritura de los logs dedicados `/var/log/httpd/app_error.log` y `/var/log/httpd/app_access.log` en `srv-web-01`.
-- [ ] Verificar la disponibilidad de utilidades básicas (`nano` y `net-tools`) en `srv-web-01` y `srv-app-02`.
-- [ ] Tomar y etiquetar el **Snapshot estable de cierre de Fase 1** en VirtualBox para ambas VMs del Host 1.
+#### [Completado en Repositorio — Portal/API v2]
+- [x] Portal v2 modernizado en `apps/web-portal/` con 4 vistas (`index.html`, `laboratorios.html`, `estado.html`, `soporte.html`), barra *sticky*, buscador, modal de reservas y mesa de ayuda 100 % offline.
+- [x] API v2 en `apps/api-backend/server.js` con telemetría `os` (`memoria_total_mb`, `memoria_libre_mb`, `cpu_nucleos`), `GET/POST /api/reservas`, `GET/POST /api/tickets` y persistencia ligera en `data/registros.json`.
+- [x] Regla `.gitignore` actualizando exclusión de `apps/api-backend/data/` y pruebas automatizadas E2E aprobadas vía proxy inverso simulado.
+
+#### [Pendiente Presencial en Host 1 — Carlos Bernabé]
+- [ ] Transferir `apps/api-backend/server.js` a `srv-app-02` (`/opt/fisei-api/`) vía `scp` como `admin` y reiniciar con `pm2 restart fisei-api`.
+- [ ] Transferir las 4 vistas (`index.html`, `laboratorios.html`, `estado.html`, `soporte.html`) + `styles.css` + `app.js` a `srv-web-01` (`/tmp/` → `/var/www/html/`, `sudo chown apache:apache /var/www/html/*` y `sudo restorecon -Rv /var/www/html`).
+- [ ] Verificar en vivo logs dedicados (`/var/log/httpd/app_error.log`, `/var/log/httpd/app_access.log`), creación automática de `/opt/fisei-api/data/registros.json` y persistencia tras `pm2 restart fisei-api`.
+- [ ] Tomar nuevos Snapshots en Oracle VirtualBox etiquetados **`Fase1-Portal-v2-Estable`**.
 
 ### Fase 2 — Host 2: Correo Interno y Resolución de Nombres (**Pendiente**)
 - [ ] Aprovisionar `srv-mail-03` (`172.19.12.102`) en Host 2 sobre Rocky Linux 10.1 Minimal (Adaptador Puente, IP estática vía `nmcli`, hardening `admin` + bloqueo `root`).
@@ -69,10 +77,10 @@ flowchart LR
 
 | Integrante | Rol Principal | Host / Servidor Asignado | Entregables Presenciales y Evidencias |
 | :--- | :--- | :--- | :--- |
-| **Carlos Bernabé** | Coordinación General, Host 1 y Gestión de GitHub | **Host 1** (`srv-web-01`, `srv-app-02`) + Repositorio GitHub | Operación y cierre de Fase 1, gestión exclusiva de commits/pushes en `main`, revisión de plantillas sanitizadas y consolidación de la documentación formal. |
-| **Javer Infante** | Despliegue de Servidor de Correo Interno (Fase 2) | **Host 2** (`srv-mail-03` — `172.19.12.102`) | Instalación y pruebas de Postfix (`:25`) + Dovecot (`:143`) para `fisei.local`, creación de buzones, configuración `dnsmasq` opcional / `/etc/hosts` y envío de evidencias a Carlos. |
-| **Deivy Prudente** | Despliegue de Monitoreo Zabbix (Fase 3) | **Host 2** (`srv-mon-04` — `172.19.12.103`) + Agentes | Instalación de Zabbix Server + MariaDB, despliegue de Zabbix Agent (`:10050`) en `.100`–`.102`, configuración de triggers/alertas y envío de evidencias a Carlos. |
-| **Cesar Guale** | Pruebas de Cliente / Laptop y Recopilación de Evidencias | **Laptop / Cliente** de pruebas (`172.19.12.0/24`) | Pruebas funcionales y de seguridad desde cliente (portal, filtros, correo, degradación `502`, bloqueo directo de `:3000`, conectividad Host 1 ↔ Host 2) y entrega ordenada de capturas a Carlos. |
+| **Carlos Bernabé** | Coordinación General, Host 1 y Gestión de GitHub | **Host 1** (`srv-web-01`, `srv-app-02`) + Repositorio GitHub | Despliegue presencial de Portal/API v2 en Host 1 (`scp`, `chown apache:apache`, `restorecon`, `pm2 restart`), verificación de `app_error.log`/`app_access.log` y `data/registros.json`, Snapshot **`Fase1-Portal-v2-Estable`**, gestión exclusiva de commits/pushes en `main` y consolidación documental. |
+| **Javer Infante** | Despliegue de Servidor de Correo Interno (Fase 2) | **Host 2** (`srv-mail-03` — `172.19.12.102`) | Instalación y pruebas de Postfix (`:25`) + Dovecot (`:143`) para `fisei.local`, creación y alineación exacta con los 3 buzones publicados en `soporte.html` (`soporte@fisei.local`, `coordinacion@fisei.local`, `estudiante1@fisei.local`), configuración `dnsmasq` opcional / `/etc/hosts` y envío de evidencias a Carlos. |
+| **Deivy Prudente** | Despliegue de Monitoreo Zabbix (Fase 3) | **Host 2** (`srv-mon-04` — `172.19.12.103`) + Agentes | Instalación de Zabbix Server + MariaDB, despliegue de Zabbix Agent (`:10050`) en `.100`–`.102`, configuración de triggers/alertas, validación cruzada opcional comparando métricas RAM/CPU de Zabbix contra `estado.html` y envío de evidencias a Carlos. |
+| **Cesar Guale** | Pruebas de Cliente / Laptop y Recopilación de Evidencias | **Laptop / Cliente** de pruebas (`172.19.12.0/24`) | *(Tras despliegue v2 de Carlos en Host 1)* Pruebas de las 4 vistas (`index`, `laboratorios`, `estado`, `soporte`), `POST /api/reservas` (`201` en `LAB-01`/`LAB-03` y rechazo `400` en `LAB-05`), persistencia tras `pm2 restart`, `POST /api/tickets`, copia de correos en HTTP, degradación `502`, bloqueo `:3000`, conectividad Host 1 ↔ Host 2 y entrega ordenada de capturas a Carlos. |
 
 ---
 
