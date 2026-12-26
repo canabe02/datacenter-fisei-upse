@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estado del Sistema — Portal de Servicios Internos | UPSE FACSISTEL</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="estado">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand-link" aria-label="Portal de Servicios Internos UPSE FACSISTEL">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="7" rx="1.5"></rect>
+            <rect x="2" y="14" width="20" height="7" rx="1.5"></rect>
+            <circle cx="6" cy="6.5" r="0.8" fill="currentColor"></circle>
+            <circle cx="6" cy="17.5" r="0.8" fill="currentColor"></circle>
+            <line x1="10" y1="6.5" x2="18" y2="6.5"></line>
+            <line x1="10" y1="17.5" x2="18" y2="17.5"></line>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-title">UPSE &middot; FACSISTEL</span>
+          <span class="brand-domain">portal.fisei.local</span>
+        </span>
+      </a>
+
+      <button id="btn-nav-toggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú de navegación">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav id="nav-menu" class="topbar-nav" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="laboratorios.html" class="nav-link">Laboratorios</a>
+        <a href="estado.html" class="nav-link active" aria-current="page">Estado</a>
+        <a href="soporte.html" class="nav-link">Soporte</a>
+      </nav>
+
+      <div class="topbar-status">
+        <span id="nav-api-status" class="api-badge api-badge-neutral" title="Estado de conectividad con srv-app-02">
+          <span class="api-dot" aria-hidden="true"></span>
+          <span class="api-badge-text">Verificando API...</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section id="alerta-sistema" class="system-alert hidden" role="alert" aria-live="assertive">
+      <div class="alert-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </div>
+      <div class="alert-body">
+        <h2 id="alerta-titulo" class="alert-title">Incidencia en el Servidor de Aplicaciones</h2>
+        <p id="alerta-detalle" class="alert-detail">El contenido institucional estático permanece disponible con normalidad.</p>
+      </div>
+    </section>
+
+    <section class="page-heading">
+      <div>
+        <h1>Estado del Sistema (Status Page)</h1>
+        <p class="section-subtitle">Telemetría en tiempo real de <code>srv-app-02</code> a través del proxy inverso Apache y estado de los 4 nodos del Data Center.</p>
+      </div>
+      <div class="page-heading-actions">
+        <button id="btn-verificar-estado" type="button" class="btn btn-primary">
+          Verificar Estado del Servidor
+        </button>
+      </div>
+    </section>
+
+    <!-- Telemetría en vivo desde /api/estado -->
+    <section class="card telemetry-panel" aria-labelledby="titulo-telemetria">
+      <div class="telemetry-panel-head">
+        <div>
+          <h2 id="titulo-telemetria">Telemetría de srv-app-02</h2>
+          <p id="estado-servicio-texto" class="meta-text">Servicio: API Laboratorios FISEI</p>
+        </div>
+        <span id="estado-indicador" class="status-pill status-neutral">Sin verificar</span>
+      </div>
+
+      <div class="telemetry-grid">
+        <div class="metric-item">
+          <span class="metric-label">Servidor / Puerto</span>
+          <p id="estado-servidor-nombre" class="metric-value tabular">—</p>
+        </div>
+
+        <div class="metric-item">
+          <span class="metric-label">Tiempo Activo (Uptime)</span>
+          <p id="estado-uptime" class="metric-value tabular">—</p>
+        </div>
+
+        <div class="metric-item">
+          <span class="metric-label">Núcleos CPU</span>
+          <p id="estado-cpu" class="metric-value tabular">—</p>
+        </div>
+
+        <div class="metric-item">
+          <span class="metric-label">Memoria Proceso Node</span>
+          <p id="estado-memoria-proceso" class="metric-value tabular">—</p>
+        </div>
+      </div>
+
+      <!-- Barra visual de RAM del sistema -->
+      <div class="ram-panel">
+        <div class="ram-header tabular">
+          <span class="ram-title">Uso de Memoria RAM del Nodo (<code>os.totalmem</code> / <code>os.freemem</code>)</span>
+          <span id="estado-ram-texto" class="ram-values">—</span>
+        </div>
+        <div class="progress-track progress-track-lg" role="progressbar" aria-label="Uso de memoria RAM del servidor" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="estado-ram-track">
+          <div id="estado-ram-barra" class="progress-fill bar-sky" style="width: 0%;"></div>
+        </div>
+        <div class="ram-footer">
+          <span id="estado-ram-pct" class="meta-text tabular">Uso estimado: —</span>
+          <span id="estado-timestamp" class="meta-text tabular">Última verificación: pendiente</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Estado de los 4 nodos del Data Center -->
+    <section class="section-block" aria-labelledby="titulo-nodos-status">
+      <div class="section-header">
+        <div>
+          <h2 id="titulo-nodos-status">Nodos del Data Center Virtualizado</h2>
+          <p class="section-subtitle">Resumen de disponibilidad por servidor virtual y fase de despliegue.</p>
+        </div>
+      </div>
+
+      <div class="status-nodes-grid">
+        <article class="card status-node-card">
+          <div class="node-card-head">
+            <div>
+              <span class="node-code">Host 1 &middot; srv-web-01</span>
+              <h3>Apache HTTP &amp; Proxy Inverso</h3>
+            </div>
+            <span class="status-pill status-ok">Operativo</span>
+          </div>
+          <p>Sirviendo esta vista estática por puerto <code>80/TCP</code> con SELinux <em>Enforcing</em> y logs dedicados.</p>
+        </article>
+
+        <article class="card status-node-card">
+          <div class="node-card-head">
+            <div>
+              <span class="node-code">Host 1 &middot; srv-app-02</span>
+              <h3>API Node.js + Express (PM2)</h3>
+            </div>
+            <span id="status-node-app" class="status-pill status-neutral">Verificando</span>
+          </div>
+          <p>Servicio backend en puerto <code>3000/TCP</code> protegido con <code>firewalld</code> y tolerancia ante fallos.</p>
+        </article>
+
+        <article class="card status-node-card node-card-muted">
+          <div class="node-card-head">
+            <div>
+              <span class="node-code">Host 2 &middot; srv-mail-03</span>
+              <h3>Postfix + Dovecot (fisei.local)</h3>
+            </div>
+            <span class="status-pill status-planned">Fase 2 Planificada</span>
+          </div>
+          <p>Servicios internos SMTP (<code>25/TCP</code>), IMAP (<code>143/TCP</code>) y resolución de nombres interna opcional.</p>
+        </article>
+
+        <article class="card status-node-card node-card-muted">
+          <div class="node-card-head">
+            <div>
+              <span class="node-code">Host 2 &middot; srv-mon-04</span>
+              <h3>Zabbix Server + MariaDB</h3>
+            </div>
+            <span class="status-pill status-planned">Fase 3 Planificada</span>
+          </div>
+          <p>Supervisión centralizada de recursos, disponibilidad de servicios y alertas mediante Zabbix Agent.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Enlaces directos relativos a la API -->
+    <section class="card endpoints-card" aria-labelledby="titulo-endpoints">
+      <div>
+        <h2 id="titulo-endpoints">Endpoints JSON Públicos en Red Interna</h2>
+        <p class="section-subtitle">Todas las rutas son estrictamente relativas para transitar siempre por el proxy inverso de Apache.</p>
+      </div>
+      <div class="api-links-grid">
+        <a href="/api/estado" target="_blank" rel="noopener noreferrer" class="api-link-card">
+          <span class="http-method">GET</span>
+          <code>/api/estado</code>
+          <span class="api-link-desc">Telemetría del nodo y RAM/CPU</span>
+        </a>
+        <a href="/api/datos" target="_blank" rel="noopener noreferrer" class="api-link-card">
+          <span class="http-method">GET</span>
+          <code>/api/datos</code>
+          <span class="api-link-desc">Catálogo validado LAB-01 a LAB-05</span>
+        </a>
+        <a href="/api/reservas" target="_blank" rel="noopener noreferrer" class="api-link-card">
+          <span class="http-method">GET</span>
+          <code>/api/reservas</code>
+          <span class="api-link-desc">Solicitudes de reserva recientes</span>
+        </a>
+        <a href="/api/tickets" target="_blank" rel="noopener noreferrer" class="api-link-card">
+          <span class="http-method">GET</span>
+          <code>/api/tickets</code>
+          <span class="api-link-desc">Tickets de mesa de ayuda recientes</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-primary">Infraestructura Virtualizada — Administración de Data Center | UPSE</p>
+      <p class="footer-secondary">UPSE &middot; FACSISTEL &middot; portal.fisei.local</p>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

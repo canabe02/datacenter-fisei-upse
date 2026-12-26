@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratorios y Reservas — Portal de Servicios Internos | UPSE FACSISTEL</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="laboratorios">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand-link" aria-label="Portal de Servicios Internos UPSE FACSISTEL">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="7" rx="1.5"></rect>
+            <rect x="2" y="14" width="20" height="7" rx="1.5"></rect>
+            <circle cx="6" cy="6.5" r="0.8" fill="currentColor"></circle>
+            <circle cx="6" cy="17.5" r="0.8" fill="currentColor"></circle>
+            <line x1="10" y1="6.5" x2="18" y2="6.5"></line>
+            <line x1="10" y1="17.5" x2="18" y2="17.5"></line>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-title">UPSE &middot; FACSISTEL</span>
+          <span class="brand-domain">portal.fisei.local</span>
+        </span>
+      </a>
+
+      <button id="btn-nav-toggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú de navegación">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav id="nav-menu" class="topbar-nav" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="laboratorios.html" class="nav-link active" aria-current="page">Laboratorios</a>
+        <a href="estado.html" class="nav-link">Estado</a>
+        <a href="soporte.html" class="nav-link">Soporte</a>
+      </nav>
+
+      <div class="topbar-status">
+        <span id="nav-api-status" class="api-badge api-badge-neutral" title="Estado de conectividad con srv-app-02">
+          <span class="api-dot" aria-hidden="true"></span>
+          <span class="api-badge-text">Verificando API...</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section id="alerta-sistema" class="system-alert hidden" role="alert" aria-live="assertive">
+      <div class="alert-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </div>
+      <div class="alert-body">
+        <h2 id="alerta-titulo" class="alert-title">Incidencia en el Servidor de Aplicaciones</h2>
+        <p id="alerta-detalle" class="alert-detail">El contenido institucional estático permanece disponible con normalidad.</p>
+      </div>
+    </section>
+
+    <section class="page-heading">
+      <div>
+        <h1>Laboratorios de Cómputo y Reservas</h1>
+        <p class="section-subtitle">Busca por software o ubicación, filtra por disponibilidad en tiempo real y registra solicitudes de reserva.</p>
+      </div>
+      <div class="page-heading-actions">
+        <button id="btn-abrir-modal-reserva" type="button" class="btn btn-accent">
+          + Nueva Solicitud de Reserva
+        </button>
+      </div>
+    </section>
+
+    <!-- Buscador y filtros -->
+    <section class="card filter-toolbar" aria-label="Filtros de laboratorios">
+      <div class="search-box">
+        <label for="buscador-labs" class="sr-only">Buscar laboratorio o software</label>
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="buscador-labs" type="search" class="input-control search-input" placeholder="Buscar por código, nombre, edificio o software (ej. Docker, Cisco, Python)...">
+      </div>
+
+      <div class="toolbar-right">
+        <div class="filter-group">
+          <label for="filtro-estado">Estado:</label>
+          <select id="filtro-estado" class="select-control" aria-label="Filtrar laboratorios por estado">
+            <option value="Todos">Todos</option>
+            <option value="Disponible">Disponible</option>
+            <option value="Ocupado">Ocupado</option>
+            <option value="Mantenimiento">Mantenimiento</option>
+          </select>
+        </div>
+
+        <button id="btn-actualizar-datos" type="button" class="btn btn-primary">
+          Actualizar Datos
+        </button>
+      </div>
+    </section>
+
+    <div class="meta-strip">
+      <span id="labs-resumen" class="meta-text">Consultando catálogo de laboratorios...</span>
+      <span id="labs-timestamp" class="meta-text tabular"></span>
+    </div>
+
+    <!-- Tarjetas modernas de laboratorios -->
+    <section id="labs-grid" class="labs-cards-grid" aria-live="polite">
+      <article class="card empty-card">
+        <p class="meta-text">Cargando información de laboratorios...</p>
+      </article>
+    </section>
+
+    <!-- Listado de Reservas Recientes -->
+    <section class="section-block" aria-labelledby="titulo-reservas">
+      <div class="section-header">
+        <div>
+          <h2 id="titulo-reservas">Solicitudes de Reserva Recientes</h2>
+          <p id="reservas-resumen" class="section-subtitle">Consultando reservas registradas en srv-app-02...</p>
+        </div>
+        <div class="section-actions">
+          <button id="btn-actualizar-reservas" type="button" class="btn btn-secondary">
+            Actualizar Reservas
+          </button>
+        </div>
+      </div>
+
+      <div id="reservas-lista" class="records-list">
+        <article class="card empty-card">
+          <p class="meta-text">Cargando reservas recientes...</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de Solicitud de Reserva -->
+  <div id="modal-reserva" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-reserva-titulo">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-reserva-titulo">Solicitar Reserva de Laboratorio</h2>
+          <p class="modal-subtitle">Disponible para laboratorios en estado Disponible u Ocupado (franjas futuras).</p>
+        </div>
+        <button id="btn-cerrar-modal-reserva" type="button" class="btn-icon-close" aria-label="Cerrar ventana de reserva">&times;</button>
+      </div>
+
+      <form id="form-reserva" class="modal-form" novalidate>
+        <div id="res-error" class="form-error hidden" role="alert"></div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="res-laboratorio">Laboratorio *</label>
+            <select id="res-laboratorio" name="laboratorio_codigo" class="select-control" required>
+              <option value="LAB-01">LAB-01 — Desarrollo de Software (Disponible)</option>
+              <option value="LAB-02">LAB-02 — Redes y Telecomunicaciones (Disponible)</option>
+              <option value="LAB-03">LAB-03 — Bases de Datos y Analítica (Ocupado)</option>
+              <option value="LAB-04">LAB-04 — Infraestructura y Virtualización (Disponible)</option>
+              <option value="LAB-05">LAB-05 — Ciberseguridad (Mantenimiento — No disponible)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="res-fecha">Fecha solicitada *</label>
+            <input id="res-fecha" name="fecha" type="date" class="input-control" required>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="res-solicitante">Nombre del solicitante *</label>
+            <input id="res-solicitante" name="solicitante" type="text" class="input-control" placeholder="Ej. Estudiante / Docente FACSISTEL" minlength="3" maxlength="80" required>
+          </div>
+
+          <div class="form-field">
+            <label for="res-correo">Correo institucional *</label>
+            <input id="res-correo" name="correo" type="email" class="input-control" placeholder="ej. estudiante1@fisei.local" maxlength="100" required>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="res-horario">Franja horaria *</label>
+          <select id="res-horario" name="horario" class="select-control" required>
+            <option value="08:00 - 10:00">08:00 - 10:00</option>
+            <option value="10:00 - 12:00">10:00 - 12:00</option>
+            <option value="14:00 - 16:00">14:00 - 16:00</option>
+            <option value="16:00 - 18:00">16:00 - 18:00</option>
+            <option value="18:00 - 20:00">18:00 - 20:00</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="res-motivo">Motivo / Actividad académica *</label>
+          <textarea id="res-motivo" name="motivo" class="textarea-control" rows="3" placeholder="Ej. Práctica de laboratorio de Administración de Data Center" minlength="5" maxlength="240" required></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button id="btn-cancelar-reserva" type="button" class="btn btn-secondary">Cancelar</button>
+          <button id="btn-enviar-reserva" type="submit" class="btn btn-primary">Registrar Reserva</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-primary">Infraestructura Virtualizada — Administración de Data Center | UPSE</p>
+      <p class="footer-secondary">UPSE &middot; FACSISTEL &middot; portal.fisei.local</p>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soporte y Mesa de Ayuda — Portal de Servicios Internos | UPSE FACSISTEL</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="soporte">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand-link" aria-label="Portal de Servicios Internos UPSE FACSISTEL">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="7" rx="1.5"></rect>
+            <rect x="2" y="14" width="20" height="7" rx="1.5"></rect>
+            <circle cx="6" cy="6.5" r="0.8" fill="currentColor"></circle>
+            <circle cx="6" cy="17.5" r="0.8" fill="currentColor"></circle>
+            <line x1="10" y1="6.5" x2="18" y2="6.5"></line>
+            <line x1="10" y1="17.5" x2="18" y2="17.5"></line>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-title">UPSE &middot; FACSISTEL</span>
+          <span class="brand-domain">portal.fisei.local</span>
+        </span>
+      </a>
+
+      <button id="btn-nav-toggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú de navegación">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav id="nav-menu" class="topbar-nav" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="laboratorios.html" class="nav-link">Laboratorios</a>
+        <a href="estado.html" class="nav-link">Estado</a>
+        <a href="soporte.html" class="nav-link active" aria-current="page">Soporte</a>
+      </nav>
+
+      <div class="topbar-status">
+        <span id="nav-api-status" class="api-badge api-badge-neutral" title="Estado de conectividad con srv-app-02">
+          <span class="api-dot" aria-hidden="true"></span>
+          <span class="api-badge-text">Verificando API...</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section id="alerta-sistema" class="system-alert hidden" role="alert" aria-live="assertive">
+      <div class="alert-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </div>
+      <div class="alert-body">
+        <h2 id="alerta-titulo" class="alert-title">Incidencia en el Servidor de Aplicaciones</h2>
+        <p id="alerta-detalle" class="alert-detail">El contenido institucional estático permanece disponible con normalidad.</p>
+      </div>
+    </section>
+
+    <section class="page-heading">
+      <div>
+        <h1>Soporte Técnico y Directorio Interno</h1>
+        <p class="section-subtitle">Cuentas de correo del dominio interno <code>fisei.local</code> y registro de tickets de mesa de ayuda.</p>
+      </div>
+    </section>
+
+    <div class="support-layout">
+      <!-- Columna izquierda: Directorio de correos + Zabbix informativo -->
+      <section class="support-sidebar" aria-labelledby="titulo-directorio">
+        <article class="card">
+          <h2 id="titulo-directorio" class="card-heading">Directorio de Correos Internos</h2>
+          <p class="card-intro">Buzones institucionales planificados sobre <code>srv-mail-03</code> (dominio <strong>fisei.local</strong>).</p>
+
+          <ul class="contact-list">
+            <li class="contact-item">
+              <div class="contact-info">
+                <span class="contact-role">Mesa de Ayuda y Soporte Técnico</span>
+                <p class="contact-desc">Incidencias en laboratorios, conectividad interna y acceso a plataformas.</p>
+                <a href="mailto:soporte@fisei.local" class="contact-email">soporte@fisei.local</a>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm btn-copy-email" data-copy="soporte@fisei.local">
+                Copiar
+              </button>
+            </li>
+
+            <li class="contact-item">
+              <div class="contact-info">
+                <span class="contact-role">Coordinación Académica FACSISTEL</span>
+                <p class="contact-desc">Programación de prácticas, reserva de aulas y trámites internos.</p>
+                <a href="mailto:coordinacion@fisei.local" class="contact-email">coordinacion@fisei.local</a>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm btn-copy-email" data-copy="coordinacion@fisei.local">
+                Copiar
+              </button>
+            </li>
+
+            <li class="contact-item">
+              <div class="contact-info">
+                <span class="contact-role">Cuenta Estudiantil de Pruebas</span>
+                <p class="contact-desc">Buzón de validación para prácticas de mensajería interna y laboratorio.</p>
+                <a href="mailto:estudiante1@fisei.local" class="contact-email">estudiante1@fisei.local</a>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm btn-copy-email" data-copy="estudiante1@fisei.local">
+                Copiar
+              </button>
+            </li>
+          </ul>
+        </article>
+
+        <article class="card zabbix-card" aria-label="Información de monitoreo Zabbix">
+          <div class="zabbix-header">
+            <span class="card-tag">Supervisión del Data Center</span>
+            <span class="zabbix-badge">Zabbix Monitoring</span>
+          </div>
+          <h3>Monitoreo Centralizado (Fase 3)</h3>
+          <p>
+            El nodo <strong>srv-mon-04</strong> concentrará la supervisión de disponibilidad HTTP de Apache,
+            puerto <code>3000</code> de <code>srv-app-02</code>, uso de RAM/CPU y alertas ante incidencias.
+          </p>
+        </article>
+      </section>
+
+      <!-- Columna derecha: Formulario de Mesa de Ayuda -->
+      <section class="card support-form-card" aria-labelledby="titulo-form-ticket">
+        <h2 id="titulo-form-ticket" class="card-heading">Registrar Ticket de Mesa de Ayuda</h2>
+        <p class="card-intro">Envía un reporte estructurado a través de <code>POST /api/tickets</code> para seguimiento del equipo técnico.</p>
+
+        <form id="form-ticket" class="stack-form" novalidate>
+          <div id="tkt-error" class="form-error hidden" role="alert"></div>
+
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="tkt-solicitante">Nombre completo *</label>
+              <input id="tkt-solicitante" name="solicitante" type="text" class="input-control" placeholder="Ej. Estudiante FACSISTEL" minlength="3" maxlength="80" required>
+            </div>
+
+            <div class="form-field">
+              <label for="tkt-correo">Correo de contacto *</label>
+              <input id="tkt-correo" name="correo" type="email" class="input-control" placeholder="ej. estudiante1@fisei.local" maxlength="100" required>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="tkt-categoria">Categoría *</label>
+              <select id="tkt-categoria" name="categoria" class="select-control" required>
+                <option value="Laboratorio">Laboratorio</option>
+                <option value="Red / Conectividad">Red / Conectividad</option>
+                <option value="Correo Institucional">Correo Institucional</option>
+                <option value="Acceso / Cuenta">Acceso / Cuenta</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="tkt-prioridad">Prioridad *</label>
+              <select id="tkt-prioridad" name="prioridad" class="select-control" required>
+                <option value="Media">Media</option>
+                <option value="Baja">Baja</option>
+                <option value="Alta">Alta</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="tkt-asunto">Asunto *</label>
+            <input id="tkt-asunto" name="asunto" type="text" class="input-control" placeholder="Ej. Equipo sin acceso a Docker en LAB-01" minlength="5" maxlength="120" required>
+          </div>
+
+          <div class="form-field">
+            <label for="tkt-descripcion">Descripción detallada *</label>
+            <textarea id="tkt-descripcion" name="descripcion" class="textarea-control" rows="4" placeholder="Describe el equipo, laboratorio o síntoma observado..." minlength="10" maxlength="500" required></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button id="btn-enviar-ticket" type="submit" class="btn btn-primary">Enviar Ticket de Soporte</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Listado de Tickets Recientes -->
+    <section class="section-block" aria-labelledby="titulo-tickets">
+      <div class="section-header">
+        <div>
+          <h2 id="titulo-tickets">Tickets Recientes de Mesa de Ayuda</h2>
+          <p id="tickets-resumen" class="section-subtitle">Consultando tickets registrados en srv-app-02...</p>
+        </div>
+        <div class="section-actions">
+          <button id="btn-actualizar-tickets" type="button" class="btn btn-secondary">
+            Actualizar Tickets
+          </button>
+        </div>
+      </div>
+
+      <div id="tickets-lista" class="records-list">
+        <article class="card empty-card">
+          <p class="meta-text">Cargando tickets recientes...</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-primary">Infraestructura Virtualizada — Administración de Data Center | UPSE</p>
+      <p class="footer-secondary">UPSE &middot; FACSISTEL &middot; portal.fisei.local</p>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
