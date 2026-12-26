@@ -6,7 +6,7 @@ Despliega un Data Center virtualizado multinivel (*n-tier*) sobre **Oracle Virtu
 
 > **Estado Actual del Proyecto:** **Portal/API v2 listo y validado en repositorio; despliegue presencial en Host 1 pendiente para la próxima sesión de laboratorio** (actualmente `srv-web-01` y `srv-app-02` ejecutan la versión base v1 en el laboratorio).
 >
-> **Base de conocimiento centralizada y AI-Ready:** Este repositorio es gestionado de forma centralizada por **Carlos Bernabé** y está estructurado para que cualquier integrante del equipo (**Javer Infante**, **Deivy Prudente** y **Cesar Guale**) pueda abrirlo en su IDE con IA como guía paso a paso durante las prácticas presenciales.
+> **Base de conocimiento centralizada y AI-Ready:** Este repositorio es gestionado de forma centralizada por **Carlos Daniel Bernabé Borbor** y está estructurado para que el equipo oficial de 5 integrantes (**Javier Alonso Infante Lozano**, **Deivy Anthony Prudente Merejildo**, **Jeremy Shair Quimi Alava** y **Cesar David Guale Neira**) pueda abrirlo en su IDE con IA como guía paso a paso durante las prácticas presenciales.
 > - **Punto de inicio para el equipo e IA:** [`docs/GUIA_EQUIPO.md`](docs/GUIA_EQUIPO.md)
 > - **Índice completo de documentación técnica:** [`docs/README.md`](docs/README.md)
 
@@ -35,9 +35,11 @@ El laboratorio utiliza **2 equipos físicos (Hosts)** para alojar las 4 máquina
 │   └── srv-mon-04/         # Plantilla Zabbix Agent — fase planificada (.example)
 ├── docs/
 │   ├── README.md            # Índice navegable de la documentación
-│   ├── GUIA_EQUIPO.md       # Guía didáctica AI-Ready, prompts, SSH en PowerShell y reparto presencial
+│   ├── GUIA_EQUIPO.md       # Guía didáctica AI-Ready, prompts, SSH en PowerShell y reparto presencial (5 integrantes)
+│   ├── HOJA_TECNICA_HOST2.md # Comandos exactos para despliegue de srv-mail-03 y srv-mon-04 en Host 2
+│   ├── DISENO_LOGICO_V2.md  # Documento 02 — Diseño Lógico Corregido listo para Word/PDF
 │   ├── ARQUITECTURA.md      # Topología de 2 Hosts físicos, flujo de red y decisiones técnicas
-│   ├── PLANIFICACION.md     # Fases, checklists, reparto de los 4 integrantes y gestión centralizada
+│   ├── PLANIFICACION.md     # Fases, checklists, reparto de los 5 integrantes y gestión centralizada
 │   └── OPERACION_Y_SEGURIDAD.md # Hardening (ISO 27001/27002, 20000-1, 27035-1), despliegue y pruebas
 ├── .gitignore               # Exclusiones de seguridad (node_modules, data/, secretos, notas locales)
 └── README.md

@@ -73,14 +73,15 @@ flowchart LR
 
 ---
 
-## 3. Matriz de Responsabilidades del Equipo (4 Integrantes)
+## 3. Matriz de Responsabilidades del Equipo (5 Integrantes)
 
 | Integrante | Rol Principal | Host / Servidor Asignado | Entregables Presenciales y Evidencias |
 | :--- | :--- | :--- | :--- |
-| **Carlos Bernabé** | Coordinación General, Host 1 y Gestión de GitHub | **Host 1** (`srv-web-01`, `srv-app-02`) + Repositorio GitHub | Despliegue presencial de Portal/API v2 en Host 1 (`scp`, `chown apache:apache`, `restorecon`, `pm2 restart`), verificación de `app_error.log`/`app_access.log` y `data/registros.json`, Snapshot **`Fase1-Portal-v2-Estable`**, gestión exclusiva de commits/pushes en `main` y consolidación documental. |
-| **Javer Infante** | Despliegue de Servidor de Correo Interno (Fase 2) | **Host 2** (`srv-mail-03` — `172.19.12.102`) | Instalación y pruebas de Postfix (`:25`) + Dovecot (`:143`) para `fisei.local`, creación y alineación exacta con los 3 buzones publicados en `soporte.html` (`soporte@fisei.local`, `coordinacion@fisei.local`, `estudiante1@fisei.local`), configuración `dnsmasq` opcional / `/etc/hosts` y envío de evidencias a Carlos. |
-| **Deivy Prudente** | Despliegue de Monitoreo Zabbix (Fase 3) | **Host 2** (`srv-mon-04` — `172.19.12.103`) + Agentes | Instalación de Zabbix Server + MariaDB, despliegue de Zabbix Agent (`:10050`) en `.100`–`.102`, configuración de triggers/alertas, validación cruzada opcional comparando métricas RAM/CPU de Zabbix contra `estado.html` y envío de evidencias a Carlos. |
-| **Cesar Guale** | Pruebas de Cliente / Laptop y Recopilación de Evidencias | **Laptop / Cliente** de pruebas (`172.19.12.0/24`) | *(Tras despliegue v2 de Carlos en Host 1)* Pruebas de las 4 vistas (`index`, `laboratorios`, `estado`, `soporte`), `POST /api/reservas` (`201` en `LAB-01`/`LAB-03` y rechazo `400` en `LAB-05`), persistencia tras `pm2 restart`, `POST /api/tickets`, copia de correos en HTTP, degradación `502`, bloqueo `:3000`, conectividad Host 1 ↔ Host 2 y entrega ordenada de capturas a Carlos. |
+| **Carlos Daniel Bernabé Borbor** | Coordinación Técnica, Host 1 y Gestión de GitHub | **Host 1** (`srv-web-01`, `srv-app-02`) + Repositorio GitHub | Despliegue presencial de Portal/API v2 en Host 1 (`scp`, `chown apache:apache`, `restorecon`, `pm2 restart`), verificación de `app_error.log`/`app_access.log` y `data/registros.json`, Snapshot **`Fase1-Portal-v2-Estable`**, gestión exclusiva de commits/pushes en `main` y consolidación técnica. |
+| **Javier Alonso Infante Lozano** | Despliegue de Servidor de Correo Interno (Fase 2) | **Host 2** (`srv-mail-03` — `172.19.12.102`) | Instalación y pruebas de Postfix (`:25`) + Dovecot (`:143`) + Thunderbird para `fisei.local`, alineación exacta con los 3 buzones en `soporte.html` (`soporte@`, `coordinacion@`, `estudiante1@`), `dnsmasq` opcional o `/etc/hosts`, Snapshot **`Fase2-Correo-Operativo`** y evidencias a Carlos. |
+| **Deivy Anthony Prudente Merejildo** | Despliegue de Monitoreo Zabbix (Fase 3) | **Host 2** (`srv-mon-04` — `172.19.12.103`) + Agentes | Instalación de Zabbix Server + MariaDB, despliegue de Zabbix Agent (`:10050`) en `.100`–`.102`, triggers/alertas (chequeo local `:3000` / Web Scenario `/api/estado`), validación cruzada opcional RAM/CPU contra `estado.html`, Snapshot **`Fase3-Monitoreo-Operativo`** y evidencias a Carlos. |
+| **Jeremy Shair Quimi Alava** | Seguridad, Respaldos e Incidentes | **Transversal** (`srv-web-01` a `srv-mon-04`) | Verificación transversal de hardening (`admin`, bloqueo `root`, SELinux *Enforcing*, `firewalld`), respaldo de configuraciones/portal + prueba controlada de restauración de archivo, y ejecución/registro de las 3 caídas controladas (Apache, API, SMTP) junto a Deivy y Carlos. |
+| **Cesar David Guale Neira** | Pruebas de Cliente, Diagramas y Documentación Final | **Laptop / Cliente** (`172.19.12.0/24`) + Entregables | *(Tras despliegue v2 en Host 1)* Pruebas funcionales desde cliente (4 vistas, `POST /api/reservas` `201`/`400`, persistencia tras `pm2 restart`, `POST /api/tickets`, copia de correos en HTTP, degradación `502`, bloqueo `:3000`), actualización de diagramas **Draw.io** y maquetación de **Documento 02**, **Informe Técnico Final** y **diapositivas**. |
 
 ---
 
@@ -88,8 +89,8 @@ flowchart LR
 
 Para mantener el trabajo ágil y evitar fricción innecesaria con Git durante las sesiones presenciales:
 
-- **Control centralizado de GitHub:** únicamente **Carlos Bernabé** realiza `commit` y `push` hacia el repositorio oficial en `main`. El resto del equipo **no necesita crear ramas ni abrir Pull Requests**.
-- **Propósito AI-Ready del repositorio:** el repositorio actúa como **base de conocimiento centralizada y verificada** para que **Javer, Deivy y Cesar** lo abran en modo lectura en su IDE con IA (mediante `git clone` o descargando el ZIP desde GitHub) y puedan:
+- **Control centralizado de GitHub:** únicamente **Carlos Daniel Bernabé Borbor** realiza `commit` y `push` hacia el repositorio oficial en `main`. El resto del equipo **no necesita crear ramas ni abrir Pull Requests**.
+- **Propósito AI-Ready del repositorio:** el repositorio actúa como **base de conocimiento centralizada y verificada** para que **Javier, Deivy, Jeremy y Cesar** lo abran en modo lectura en su IDE con IA (mediante `git clone` o descargando el ZIP desde GitHub) y puedan:
   1. Entender rápidamente cómo funciona cada servidor y por qué está configurado así.
   2. Pedirle a su IA los comandos paso a paso para sus tareas presenciales en el **Host 2** o en la laptop de pruebas.
   3. Diagnosticar errores de consola/logs en el laboratorio respetando las reglas de seguridad (`admin`, SELinux *Enforcing*, `firewalld`).

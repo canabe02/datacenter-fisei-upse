@@ -4,7 +4,7 @@
 **Facultad:** Facultad de Sistemas y Telecomunicaciones (FACSISTEL)  
 **Carrera:** Desarrollo de Software — Quinto Semestre  
 **Asignatura:** Administración de Data Center  
-**Responsables en Host 2:** **Javer Infante** (`srv-mail-03`) y **Deivy Prudente** (`srv-mon-04`)
+**Responsables en Host 2:** **Javier Alonso Infante Lozano** (`srv-mail-03`) y **Deivy Anthony Prudente Merejildo** (`srv-mon-04`)
 
 Esta hoja técnica está estructurada para desplegar presencialmente el **Host 2** en el laboratorio siguiendo exactamente el mismo estándar de seguridad del Host 1 (`admin` + `wheel`, `root` bloqueado en SSH y consola local, SELinux *Enforcing* y `firewalld`).
 
@@ -31,7 +31,7 @@ En los equipos físicos del laboratorio **no hay cuentas personales abiertas ni 
 
 ## 2. Preparación Base Común en Host 2 (Para Ambas VMs)
 
-| Parámetro | `srv-mail-03` (Javer Infante) | `srv-mon-04` (Deivy Prudente) |
+| Parámetro | `srv-mail-03` (Javier Alonso Infante Lozano) | `srv-mon-04` (Deivy Anthony Prudente Merejildo) |
 | :--- | :--- | :--- |
 | **SO Base** | Rocky Linux 10.1 Minimal (64-bit) | Rocky Linux 10.1 Minimal (64-bit) |
 | **Hardware VM** | 2 vCPU, 2 GB RAM, 20 GB VDI | 2 vCPU, 2 GB RAM *(3–4 GB si el host lo permite)*, 20 GB VDI |
@@ -67,7 +67,7 @@ En los equipos físicos del laboratorio **no hay cuentas personales abiertas ni 
 
 ---
 
-## 3. Nodo 3: `srv-mail-03` (`172.19.12.102`) — Javer Infante
+## 3. Nodo 3: `srv-mail-03` (`172.19.12.102`) — Javier Alonso Infante Lozano
 
 **Objetivo:** Correo interno para el dominio `fisei.local` con **Postfix (SMTP `25/TCP`)** y **Dovecot (IMAP `143/TCP`)**, alineado con las 3 cuentas publicadas en `soporte.html` (`soporte@fisei.local`, `coordinacion@fisei.local`, `estudiante1@fisei.local`), sin *open relay* ni envío externo.
 
@@ -145,7 +145,7 @@ sudo ss -tulpn | grep -E ':25|:143'
 
 ---
 
-## 4. Nodo 4: `srv-mon-04` (`172.19.12.103`) — Deivy Prudente
+## 4. Nodo 4: `srv-mon-04` (`172.19.12.103`) — Deivy Anthony Prudente Merejildo
 
 **Objetivo:** Instalar **Zabbix Server + Interfaz Web + MariaDB**, desplegar **Zabbix Agent (`10050/TCP`)** en los demás servidores, monitorear CPU, RAM, disco, HTTP, API y correo, y configurar **al menos 2 disparadores (*triggers*)** demostrando detección y recuperación.
 
@@ -219,7 +219,7 @@ En la interfaz web de Zabbix (`http://172.19.12.103/zabbix`):
    - **Postfix (`srv-mail-03`):** *Simple check* `net.tcp.service[smtp,172.19.12.102,25]`.
    - *(Opcional)* Comparar el uso de RAM y CPU reportado por Zabbix para `srv-app-02` contra la vista `estado.html` del portal.
 3. **Configurar al menos 2 Triggers explícitos** (por ejemplo: *"Servicio HTTP Apache caído en srv-web-01"*, *"API Node.js caída en srv-app-02"* y/o *"Servicio SMTP Postfix caído en srv-mail-03"*).
-4. **Prueba integrada de caídas controladas (con Cesar y Carlos):** detener uno a la vez Apache (`sudo systemctl stop httpd`), la API (`pm2 stop fisei-api`) y Postfix (`sudo systemctl stop postfix`), capturar la alerta en Zabbix, restablecer cada servicio y registrar la evidencia:
+4. **Prueba integrada de caídas controladas (Jeremy, Deivy y Carlos, con evidencias de Cesar):** detener uno a la vez Apache (`sudo systemctl stop httpd`), la API (`pm2 stop fisei-api`) y Postfix (`sudo systemctl stop postfix`), capturar la alerta en Zabbix, restablecer cada servicio y registrar la evidencia:
 
 | Servicio Detenido | Nodo | Causa Simulada | Hora de Detección | Acción Correctiva | Tiempo de Recuperación |
 | :--- | :---: | :--- | :---: | :--- | :---: |

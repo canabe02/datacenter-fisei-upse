@@ -107,6 +107,7 @@ flowchart TB
 ## 6. Referencias en el Repositorio
 
 - Guía didáctica AI-Ready para el equipo: [`GUIA_EQUIPO.md`](./GUIA_EQUIPO.md)
-- Cronograma, reparto de los 4 integrantes y gestión centralizada: [`PLANIFICACION.md`](./PLANIFICACION.md)
+- Cronograma, reparto de los 5 integrantes y gestión centralizada: [`PLANIFICACION.md`](./PLANIFICACION.md)
+- Documento 02 — Diseño Lógico Corregido (base para Word/PDF): [`DISENO_LOGICO_V2.md`](./DISENO_LOGICO_V2.md)
 - Hardening (ISO 27001/27002, 20000-1, 27035-1), despliegue y pruebas: [`OPERACION_Y_SEGURIDAD.md`](./OPERACION_Y_SEGURIDAD.md)
 - Código fuente y plantillas: [`apps/web-portal/`](../apps/web-portal/), [`apps/api-backend/`](../apps/api-backend/), [`infrastructure/`](../infrastructure/)
