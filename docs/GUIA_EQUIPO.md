@@ -23,22 +23,24 @@ Imagina nuestro Data Center como un **edificio universitario con 4 oficinas espe
 
 ---
 
-## 2. Cómo usar este repositorio con tu IDE con IA (Sin tocar GitHub)
+## 2. Cómo usar este repositorio con tu IDE con IA (Sin Cuentas Personales ni GitHub)
 
-**Regla de oro del equipo:** Únicamente **Carlos Bernabé** sube cambios a GitHub (`commit` y `push`). Tú **no necesitas crear ramas, hacer commits ni abrir Pull Requests**. Solo necesitas abrir el repositorio en modo lectura para que tu IA tenga todo el contexto real del proyecto.
+**Regla de oro del equipo:** En los equipos físicos del laboratorio **no hay cuentas personales abiertas ni es necesario iniciar sesión en GitHub**. Únicamente **Carlos Bernabé** realiza `commit` y `push` hacia GitHub. Tú solo necesitas obtener el repositorio en modo lectura, abrirlo en **Antigravity IDE** (u otro IDE con IA) y administrar las VMs mediante **SSH desde Windows PowerShell del host**.
 
-### Paso 1: Obtener el repositorio en tu equipo (elige una de las 2 opciones)
+### Paso 1: Obtener el repositorio en modo lectura (elige una de las 2 opciones)
 
-- **Opción A — Sin instalar Git (la más rápida):**
-  1. Entra en GitHub al repositorio `https://github.com/canabe02/datacenter-fisei-upse`.
+- **Opción A — Sin instalar Git (la más rápida en el laboratorio):**
+  1. Entra en el navegador del host a `https://github.com/canabe02/datacenter-fisei-upse`.
   2. Haz clic en el botón verde **Code → Download ZIP**.
-  3. Descomprime el archivo ZIP en una carpeta de tu PC y abre esa carpeta en tu IDE con IA (VS Code, Cursor, Antigravity, Windsurf, etc.).
+  3. Descomprime el ZIP en `C:\Lab_DataCenter\` y abre esa carpeta en **Antigravity IDE** (o el IDE con IA disponible en el equipo).
 
-- **Opción B — Si ya tienes Git instalado:**
+- **Opción B — Si ya tienes Git instalado (clonado público de solo lectura):**
   ```powershell
   git clone https://github.com/canabe02/datacenter-fisei-upse.git
   ```
-  *(Cuando Carlos avise que actualizó la documentación, puedes refrescar tu copia con `git pull` dentro de la carpeta, o simplemente volver a descargar el ZIP.)*
+  *(Al ser repositorio público no solicita credenciales. Cuando Carlos actualice la documentación, refresca con `git pull` o vuelve a descargar el ZIP; **nunca ejecutes `git push` desde el laboratorio**.)*
+
+> **Guía paso a paso para el Host 2:** Si te corresponde desplegar `srv-mail-03` o `srv-mon-04`, sigue directamente los comandos listos de [**`docs/HOJA_TECNICA_HOST2.md`**](./HOJA_TECNICA_HOST2.md).
 
 ### Paso 2: Usa estos 3 prompts listos en tu IDE con IA
 
@@ -93,8 +95,8 @@ ssh admin@172.19.12.103   # srv-mon-04 (Zabbix Server + MariaDB)
 | Integrante | Responsabilidad Presencial | Tareas Clave en Laboratorio | Qué entregar a Carlos (sin contraseñas) |
 | :--- | :--- | :--- | :--- |
 | **Carlos Bernabé** | **Coordinación, Host 1 y GitHub** | **Pendiente al llegar al lab:** desplegar Portal/API v2 en Host 1 (`scp` `server.js` + `pm2 restart fisei-api`; `scp` 4 vistas + `styles.css` + `app.js` con `chown apache:apache` y `restorecon -Rv`), verificar `app_error.log`/`app_access.log`, `/opt/fisei-api/data/registros.json` y tomar Snapshots `Fase1-Portal-v2-Estable`. | Consolidación final del repositorio (`apps/`, `infrastructure/*.example`, `docs/`) y validación integral antes de la defensa. |
-| **Javer Infante** | **Correo Interno en Host 2 (`srv-mail-03`)** | Crear VM `.102` (Rocky Linux 10.1, Adaptador Puente, `nmcli`, `admin` + bloqueo `root`), instalar y configurar Postfix (`:25`) + Dovecot (`:143`) para `fisei.local`, crear exactamente los 3 buzones publicados en `soporte.html` (`soporte@`, `coordinacion@`, `estudiante1@`) y configurar `dnsmasq` opcional o `/etc/hosts`. | 1. Captura de `systemctl status postfix dovecot` activos.<br>2. Captura de envío/recepción interna entre cuentas `fisei.local`.<br>3. Captura de `firewall-cmd --list-all` y `passwd -S root` (`L`).<br>4. Archivos de configuración **sanitizados** (sin claves) para actualizar `.example`. |
-| **Deivy Prudente** | **Monitoreo Zabbix en Host 2 (`srv-mon-04`)** | Crear VM `.103` (Rocky Linux 10.1, Adaptador Puente, `nmcli`, `admin` + bloqueo `root`), instalar Zabbix Server + MariaDB, desplegar Zabbix Agent (`:10050`) en `.100`, `.101` y `.102`, configurar triggers/alertas y (opcional) comparar RAM/CPU reportados en Zabbix contra `estado.html`. | 1. Captura del dashboard web `http://172.19.12.103/zabbix` mostrando hosts en verde.<br>2. Captura de alerta disparada al simular caída de `fisei-api`.<br>3. Captura de `firewall-cmd --list-all` en `.103` y agentes.<br>4. Plantilla `zabbix_agentd.conf` sanitizada (sin PSK/claves). |
+| **Javer Infante** | **Correo Interno en Host 2 (`srv-mail-03`)** | Seguir [**`HOJA_TECNICA_HOST2.md`**](./HOJA_TECNICA_HOST2.md) (Secciones 2 y 3): crear VM `.102` (Rocky Linux 10.1, Adaptador Puente, `nmcli`, `admin` + bloqueo `root`, Snapshot `Base-Limpia-Admin`), configurar Postfix (`:25`) + Dovecot (`:143`) para `fisei.local` con los 3 buzones de `soporte.html` (`soporte@`, `coordinacion@`, `estudiante1@`), probar con `mail` y Thunderbird y tomar Snapshot `Fase2-Correo-Operativo`. | 1. Captura de `systemctl status postfix dovecot` activos.<br>2. Captura de envío/recepción interna entre cuentas `fisei.local`.<br>3. Captura de `firewall-cmd --list-all` y `passwd -S root` (`L`).<br>4. Archivos de configuración **sanitizados** (sin claves) para actualizar `.example`. |
+| **Deivy Prudente** | **Monitoreo Zabbix en Host 2 (`srv-mon-04`)** | Seguir [**`HOJA_TECNICA_HOST2.md`**](./HOJA_TECNICA_HOST2.md) (Secciones 2 y 4): crear VM `.103` (Rocky Linux 10.1, `admin` + bloqueo `root`, Snapshot `Base-Limpia-Admin`), instalar Zabbix Server + MariaDB, desplegar Zabbix Agent (`:10050`) en `.100`, `.101` y `.102`, configurar triggers/alertas (respetando el firewall de `:3000` en `.101`), validar opcionalmente RAM/CPU contra `estado.html` y tomar Snapshot `Fase3-Monitoreo-Operativo`. | 1. Captura del dashboard web `http://172.19.12.103/zabbix` mostrando hosts en verde.<br>2. Captura de alerta disparada al simular caída de `fisei-api`.<br>3. Captura de `firewall-cmd --list-all` en `.103` y agentes.<br>4. Plantilla `zabbix_agentd.conf` sanitizada (sin PSK/claves). |
 | **Cesar Guale** | **Pruebas de Cliente / Laptop y Evidencias** | *(Tras despliegue v2 de Carlos en Host 1)* Probar las 4 vistas (`index.html`, `laboratorios.html`, `estado.html`, `soporte.html`), `POST /api/reservas` (`201` en `LAB-01`/`LAB-03` y rechazo `400` en `LAB-05`), persistencia tras `pm2 restart`, `POST /api/tickets`, botón copiar correo en HTTP, alerta `HTTP 502` (`pm2 stop`), bloqueo directo de `:3000` y conectividad Host 1 ↔ Host 2. | 1. Capturas de las 4 vistas operativas (KPIs, laboratorios, telemetría RAM/CPU y soporte).<br>2. Captura de reserva `201`, rechazo `400` (`LAB-05`) y ticket `201`.<br>3. Captura de alerta visual **Error HTTP 502** y bloqueo `curl` `:3000`.<br>4. Carpeta ordenada de evidencias limpias para el informe final. |
 
 > **Recordatorio de seguridad al compartir evidencias:** antes de enviar cualquier captura o archivo de texto a Carlos, verifica que **no muestre contraseñas reales, tokens ni llaves privadas**.

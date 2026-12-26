@@ -52,19 +52,19 @@ flowchart LR
 - [ ] Verificar en vivo logs dedicados (`/var/log/httpd/app_error.log`, `/var/log/httpd/app_access.log`), creación automática de `/opt/fisei-api/data/registros.json` y persistencia tras `pm2 restart fisei-api`.
 - [ ] Tomar nuevos Snapshots en Oracle VirtualBox etiquetados **`Fase1-Portal-v2-Estable`**.
 
-### Fase 2 — Host 2: Correo Interno y Resolución de Nombres (**Pendiente**)
-- [ ] Aprovisionar `srv-mail-03` (`172.19.12.102`) en Host 2 sobre Rocky Linux 10.1 Minimal (Adaptador Puente, IP estática vía `nmcli`, hardening `admin` + bloqueo `root`).
-- [ ] Configurar Postfix (`25/TCP`) y Dovecot (`143/TCP`) para el dominio interno `fisei.local` tomando como base las plantillas en `infrastructure/srv-mail-03/`.
-- [ ] Crear y probar los buzones `soporte@fisei.local`, `coordinacion@fisei.local` y `estudiante1@fisei.local`.
+### Fase 2 — Host 2: Correo Interno y Resolución de Nombres (**Pendiente** — Ver [`HOJA_TECNICA_HOST2.md`](./HOJA_TECNICA_HOST2.md))
+- [ ] Aprovisionar `srv-mail-03` (`172.19.12.102`) en Host 2 sobre Rocky Linux 10.1 Minimal (Adaptador Puente, IP estática vía `nmcli`, hardening `admin` + bloqueo `root`, Snapshot `Base-Limpia-Admin`).
+- [ ] Configurar Postfix (`25/TCP`) y Dovecot (`143/TCP`) para el dominio interno `fisei.local` tomando como base [`HOJA_TECNICA_HOST2.md`](./HOJA_TECNICA_HOST2.md) y `infrastructure/srv-mail-03/`.
+- [ ] Crear y probar los buzones `soporte@fisei.local`, `coordinacion@fisei.local` y `estudiante1@fisei.local` (con `mail` y Thunderbird).
 - [ ] Configurar resolución interna de nombres (`portal.fisei.local`, `mail.fisei.local`) mediante `dnsmasq` (opcional) o archivo `/etc/hosts` en los equipos de prueba.
-- [ ] Verificar conectividad entre Host 1 y Host 2 y tomar Snapshot estable de Fase 2 en VirtualBox.
+- [ ] Verificar conectividad entre Host 1 y Host 2 y tomar Snapshot **`Fase2-Correo-Operativo`** en VirtualBox.
 
-### Fase 3 — Host 2: Monitoreo Centralizado Zabbix (**Pendiente**)
-- [ ] Aprovisionar `srv-mon-04` (`172.19.12.103`) en Host 2 sobre Rocky Linux 10.1 Minimal con hardening base e IP estática vía `nmcli`.
+### Fase 3 — Host 2: Monitoreo Centralizado Zabbix (**Pendiente** — Ver [`HOJA_TECNICA_HOST2.md`](./HOJA_TECNICA_HOST2.md))
+- [ ] Aprovisionar `srv-mon-04` (`172.19.12.103`) en Host 2 sobre Rocky Linux 10.1 Minimal con hardening base, IP estática vía `nmcli` y Snapshot `Base-Limpia-Admin`.
 - [ ] Instalar Zabbix Server, MariaDB y frontend web accesible en `http://172.19.12.103/zabbix`.
-- [ ] Desplegar Zabbix Agent (`10050/TCP`) en `srv-web-01`, `srv-app-02` y `srv-mail-03` siguiendo `infrastructure/srv-mon-04/zabbix_agentd.conf.example` y habilitar `10050/TCP` en `firewalld` únicamente desde `172.19.12.103`.
-- [ ] Configurar monitoreo de CPU, RAM, disco, puertos (`80`, `3000`, `25`, `143`), chequeo HTTP de `/api/estado` y alertas (*triggers*).
-- [ ] Tomar Snapshot estable de Fase 3 en VirtualBox.
+- [ ] Desplegar Zabbix Agent (`10050/TCP`) en `srv-web-01`, `srv-app-02` y `srv-mail-03` siguiendo [`HOJA_TECNICA_HOST2.md`](./HOJA_TECNICA_HOST2.md) y `infrastructure/srv-mon-04/zabbix_agentd.conf.example`, habilitando `10050/TCP` en `firewalld` únicamente desde `172.19.12.103`.
+- [ ] Configurar monitoreo de CPU, RAM, disco, puertos (`80`, `25`, `143`), chequeo de API vía Agent local (`127.0.0.1:3000`) / Web Scenario (`/api/estado`) y al menos 2 alertas (*triggers*).
+- [ ] Tomar Snapshot **`Fase3-Monitoreo-Operativo`** en VirtualBox.
 
 ### Fase 4 — Pruebas Integrales y Defensa Final (**Pendiente**)
 - [ ] Ejecutar pruebas completas desde cliente/laptop verificando acceso HTTP a Host 1, bloqueo directo de `:3000`, correo en Host 2 y disparo de alertas en Zabbix al detener `fisei-api`.
