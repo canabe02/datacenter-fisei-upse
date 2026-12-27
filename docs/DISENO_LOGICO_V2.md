@@ -16,7 +16,7 @@
 | **Versión del documento** | v2.0 — Diseño lógico corregido y alineado a laboratorio (`172.19.12.0/24`) |
 
 ### Autores (Equipo Oficial — 5 Integrantes)
-1. **Carlos Daniel Bernabé Borbor** — Coordinación técnica, gestión exclusiva de GitHub, Host 1 (`srv-web-01` y `srv-app-02`, despliegue presencial Portal/API v2) y consolidación técnica.
+1. **Carlos Daniel Bernabé Borbor** — Coordinación técnica, mantenimiento del repositorio y revisión de Pull Requests en `main`, Host 1 (`srv-web-01` y `srv-app-02`, despliegue presencial Portal/API v2) y consolidación técnica.
 2. **Javier Alonso Infante Lozano** — Host 2: Servidor de Correo Interno (`srv-mail-03`, `172.19.12.102`, Postfix + Dovecot + pruebas Thunderbird; `dnsmasq` opcional o `/etc/hosts`).
 3. **Deivy Anthony Prudente Merejildo** — Host 2: Servidor de Monitoreo (`srv-mon-04`, `172.19.12.103`, Zabbix Server + MariaDB + Zabbix Agents + triggers).
 4. **Jeremy Shair Quimi Alava** — Seguridad, Respaldos e Incidentes: verificación transversal de hardening (`admin`, bloqueo `root`, SELinux *Enforcing*, `firewalld`), respaldo de configuraciones/portal + prueba de restauración de archivo, y ejecución/registro de las 3 caídas controladas junto a Deivy y Carlos.

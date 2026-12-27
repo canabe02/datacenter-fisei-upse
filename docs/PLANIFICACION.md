@@ -77,7 +77,7 @@ flowchart LR
 
 | Integrante | Rol Principal | Host / Servidor Asignado | Entregables Presenciales y Evidencias |
 | :--- | :--- | :--- | :--- |
-| **Carlos Daniel Bernabé Borbor** | Coordinación Técnica, Host 1 y Gestión de GitHub | **Host 1** (`srv-web-01`, `srv-app-02`) + Repositorio GitHub | Despliegue presencial de Portal/API v2 en Host 1 (`scp`, `chown apache:apache`, `restorecon`, `pm2 restart`), verificación de `app_error.log`/`app_access.log` y `data/registros.json`, Snapshot **`Fase1-Portal-v2-Estable`**, gestión exclusiva de commits/pushes en `main` y consolidación técnica. |
+| **Carlos Daniel Bernabé Borbor** | Coordinación Técnica, Host 1 y Revisión de PRs | **Host 1** (`srv-web-01`, `srv-app-02`) + Repositorio GitHub | Despliegue presencial de Portal/API v2 en Host 1 (`scp`, `chown apache:apache`, `restorecon`, `pm2 restart`), verificación de `app_error.log`/`app_access.log` y `data/registros.json`, Snapshot **`Fase1-Portal-v2-Estable`**, revisión de Pull Requests hacia `main` y consolidación técnica. |
 | **Javier Alonso Infante Lozano** | Despliegue de Servidor de Correo Interno (Fase 2) | **Host 2** (`srv-mail-03` — `172.19.12.102`) | Instalación y pruebas de Postfix (`:25`) + Dovecot (`:143`) + Thunderbird para `fisei.local`, alineación exacta con los 3 buzones en `soporte.html` (`soporte@`, `coordinacion@`, `estudiante1@`), `dnsmasq` opcional o `/etc/hosts`, Snapshot **`Fase2-Correo-Operativo`** y evidencias a Carlos. |
 | **Deivy Anthony Prudente Merejildo** | Despliegue de Monitoreo Zabbix (Fase 3) | **Host 2** (`srv-mon-04` — `172.19.12.103`) + Agentes | Instalación de Zabbix Server + MariaDB, despliegue de Zabbix Agent (`:10050`) en `.100`–`.102`, triggers/alertas (chequeo local `:3000` / Web Scenario `/api/estado`), validación cruzada opcional RAM/CPU contra `estado.html`, Snapshot **`Fase3-Monitoreo-Operativo`** y evidencias a Carlos. |
 | **Jeremy Shair Quimi Alava** | Seguridad, Respaldos e Incidentes | **Transversal** (`srv-web-01` a `srv-mon-04`) | Verificación transversal de hardening (`admin`, bloqueo `root`, SELinux *Enforcing*, `firewalld`), respaldo de configuraciones/portal + prueba controlada de restauración de archivo, y ejecución/registro de las 3 caídas controladas (Apache, API, SMTP) junto a Deivy y Carlos. |
@@ -85,15 +85,16 @@ flowchart LR
 
 ---
 
-## 4. Gestión Centralizada del Repositorio (Enfoque AI-Ready)
+## 4. Flujo Colaborativo del Repositorio (Pull Requests y Enfoque AI-Ready)
 
-Para mantener el trabajo ágil y evitar fricción innecesaria con Git durante las sesiones presenciales:
+El repositorio está abierto para consulta libre de todo el equipo y acepta contribuciones ordenadas mediante **Pull Requests**:
 
-- **Control centralizado de GitHub:** únicamente **Carlos Daniel Bernabé Borbor** realiza `commit` y `push` hacia el repositorio oficial en `main`. El resto del equipo **no necesita crear ramas ni abrir Pull Requests**.
-- **Propósito AI-Ready del repositorio:** el repositorio actúa como **base de conocimiento centralizada y verificada** para que **Javier, Deivy, Jeremy y Cesar** lo abran en modo lectura en su IDE con IA (mediante `git clone` o descargando el ZIP desde GitHub) y puedan:
+- **Revisión y contribuciones mediante Pull Requests (PR):** cualquier integrante (**Javier, Deivy, Jeremy o Cesar**) puede leer el repositorio libremente y, si tiene sugerencias, correcciones o mejoras, crear una rama propia, abrir un **Pull Request (PR)** hacia `main` y avisar en el grupo para revisión e integración.
+- **Uso práctico en las PCs físicas del laboratorio:** como los equipos del laboratorio no tienen cuentas personales abiertas, basta con descargar el ZIP (**Code → Download ZIP**) o clonar el repositorio público en modo lectura sin iniciar sesión, abrirlo en su IDE con IA y trabajar por SSH hacia las VMs.
+- **Propósito AI-Ready del repositorio:** mantener una base de conocimiento verificada para que cualquier integrante pueda:
   1. Entender rápidamente cómo funciona cada servidor y por qué está configurado así.
   2. Pedirle a su IA los comandos paso a paso para sus tareas presenciales en el **Host 2** o en la laptop de pruebas.
   3. Diagnosticar errores de consola/logs en el laboratorio respetando las reglas de seguridad (`admin`, SELinux *Enforcing*, `firewalld`).
-- **Entrega de avances a Carlos:** al concluir cada práctica presencial, los integrantes entregan a Carlos sus capturas de pantalla limpias y archivos de configuración **sanitizados** (sin contraseñas ni archivos `.env` reales) para actualizar la documentación y plantillas `.example` del repositorio.
+- **Entrega de evidencias y archivos sanitizados:** al concluir cada práctica presencial, los integrantes pueden compartir sus capturas y plantillas `.example` sanitizadas (nunca contraseñas ni `.env` reales) ya sea enviándolas a Carlos o abriendo un **Pull Request** desde su equipo personal.
 
 > Para el paso a paso práctico de uso con IA, prompts listos y conexión SSH desde Windows PowerShell, consulta [**`docs/GUIA_EQUIPO.md`**](./GUIA_EQUIPO.md).

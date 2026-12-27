@@ -25,7 +25,7 @@ En los equipos físicos del laboratorio **no hay cuentas personales abiertas ni 
 3. **Administrar las VMs por SSH desde Windows (no desde la consola pequeña de VirtualBox):**
    - En VirtualBox solo se realiza la instalación inicial de Rocky Linux 10.1 Minimal y la configuración de IP estática.
    - A partir de ese punto, todo el trabajo se ejecuta en **Windows PowerShell / Terminal** (o la terminal integrada del IDE) conectado por SSH (`ssh admin@172.19.12.102` y `ssh admin@172.19.12.103`), lo que permite copiar y pegar comandos sin errores de tipeo.
-4. **Cero `git push` desde el laboratorio:** Ningún integrante sube cambios a GitHub desde el Host 2. Al finalizar, guardan sus capturas y configuraciones sanitizadas (sin contraseñas) y se las entregan a **Carlos Bernabé**.
+4. **Contribuciones y cierre de sesión:** En las PCs físicas del laboratorio no es necesario iniciar sesión ni hacer `git push` directo; guarden sus capturas y configuraciones sanitizadas (sin contraseñas) para pasarlas a **Carlos Bernabé**, o propongan mejoras posteriores desde su equipo personal abriendo un **Pull Request (PR)** desde su rama y avisando en el grupo para revisión e integración en `main`.
 
 ---
 

@@ -23,22 +23,24 @@ Imagina nuestro Data Center como un **edificio universitario con 4 oficinas espe
 
 ---
 
-## 2. Cómo usar este repositorio con tu IDE con IA (Sin Cuentas Personales ni GitHub)
+## 2. Cómo usar este repositorio con tu IDE con IA y contribuir con Pull Requests
 
-**Regla de oro del equipo:** En los equipos físicos del laboratorio **no hay cuentas personales abiertas ni es necesario iniciar sesión en GitHub**. Únicamente **Carlos Bernabé** realiza `commit` y `push` hacia GitHub. Tú solo necesitas obtener el repositorio en modo lectura, abrirlo en **Antigravity IDE** (u otro IDE con IA) y administrar las VMs mediante **SSH desde Windows PowerShell del host**.
+**Flujo colaborativo del equipo:** Todos los integrantes pueden revisar y leer este repositorio libremente. Si tienes sugerencias, correcciones o mejoras desde tu PC personal, crea una rama, abre un **Pull Request (PR)** hacia `main` y avisa en el grupo para revisión e integración.
 
-### Paso 1: Obtener el repositorio en modo lectura (elige una de las 2 opciones)
+> **Nota práctica en el laboratorio:** En las PCs físicas del laboratorio **no es necesario iniciar sesión en cuentas personales de GitHub**; simplemente descarga el ZIP o clona el repositorio público en modo lectura, ábrelo en **Antigravity IDE** (u otro IDE con IA) y administra las VMs mediante **SSH desde Windows PowerShell del host**.
 
-- **Opción A — Sin instalar Git (la más rápida en el laboratorio):**
+### Paso 1: Obtener el repositorio (elige una de las 2 opciones)
+
+- **Opción A — Sin instalar Git ni iniciar sesión (ideal en las PCs del laboratorio):**
   1. Entra en el navegador del host a `https://github.com/canabe02/datacenter-fisei-upse`.
   2. Haz clic en el botón verde **Code → Download ZIP**.
   3. Descomprime el ZIP en `C:\Lab_DataCenter\` y abre esa carpeta en **Antigravity IDE** (o el IDE con IA disponible en el equipo).
 
-- **Opción B — Si ya tienes Git instalado (clonado público de solo lectura):**
+- **Opción B — Con Git instalado (clonado público en lectura o para abrir PR desde tu PC personal):**
   ```powershell
   git clone https://github.com/canabe02/datacenter-fisei-upse.git
   ```
-  *(Al ser repositorio público no solicita credenciales. Cuando Carlos actualice la documentación, refresca con `git pull` o vuelve a descargar el ZIP; **nunca ejecutes `git push` desde el laboratorio**.)*
+  *(Al ser repositorio público no pide credenciales para clonar ni leer. Si deseas proponer mejoras desde tu PC personal con tu cuenta de GitHub, hazlo en una rama nueva y abre un **Pull Request** hacia `main` avisando en el grupo.)*
 
 > **Guía paso a paso para el Host 2:** Si te corresponde desplegar `srv-mail-03` o `srv-mon-04`, sigue directamente los comandos listos de [**`docs/HOJA_TECNICA_HOST2.md`**](./HOJA_TECNICA_HOST2.md).
 
@@ -94,7 +96,7 @@ ssh admin@172.19.12.103   # srv-mon-04 (Zabbix Server + MariaDB)
 
 | Integrante | Responsabilidad Presencial | Tareas Clave en Laboratorio | Qué entregar a Carlos (sin contraseñas) |
 | :--- | :--- | :--- | :--- |
-| **Carlos Daniel Bernabé Borbor** | **Coordinación Técnica, Host 1 y GitHub** | **Pendiente al llegar al lab:** desplegar Portal/API v2 en Host 1 (`scp` `server.js` + `pm2 restart fisei-api`; `scp` 4 vistas + `styles.css` + `app.js` con `chown apache:apache` y `restorecon -Rv`), verificar `app_error.log`/`app_access.log`, `/opt/fisei-api/data/registros.json` y tomar Snapshots `Fase1-Portal-v2-Estable`. | Consolidación técnica y gestión exclusiva de commits/pushes en GitHub (`apps/`, `infrastructure/*.example`, `docs/`). |
+| **Carlos Daniel Bernabé Borbor** | **Coordinación Técnica, Host 1 y Repositorio** | **Pendiente al llegar al lab:** desplegar Portal/API v2 en Host 1 (`scp` `server.js` + `pm2 restart fisei-api`; `scp` 4 vistas + `styles.css` + `app.js` con `chown apache:apache` y `restorecon -Rv`), verificar `app_error.log`/`app_access.log`, `/opt/fisei-api/data/registros.json` y tomar Snapshots `Fase1-Portal-v2-Estable`. | Consolidación técnica, revisión de **Pull Requests (PR)** e integración ordenada en `main` (`apps/`, `infrastructure/*.example`, `docs/`). |
 | **Javier Alonso Infante Lozano** | **Correo Interno en Host 2 (`srv-mail-03`)** | Seguir [**`HOJA_TECNICA_HOST2.md`**](./HOJA_TECNICA_HOST2.md) (Secciones 2 y 3): crear VM `.102` (Rocky Linux 10.1, Adaptador Puente, `nmcli`, `admin` + bloqueo `root`, Snapshot `Base-Limpia-Admin`), configurar Postfix (`:25`) + Dovecot (`:143`) para `fisei.local` con los 3 buzones de `soporte.html` (`soporte@`, `coordinacion@`, `estudiante1@`), probar con `mail` y Thunderbird (`dnsmasq` opcional o `/etc/hosts`) y tomar Snapshot `Fase2-Correo-Operativo`. | 1. Captura de `systemctl status postfix dovecot` activos.<br>2. Captura de envío/recepción interna (consola + Thunderbird).<br>3. Captura de `firewall-cmd --list-all` y `passwd -S root` (`L`).<br>4. Archivos de configuración **sanitizados** (sin claves) para actualizar `.example`. |
 | **Deivy Anthony Prudente Merejildo** | **Monitoreo Zabbix en Host 2 (`srv-mon-04`)** | Seguir [**`HOJA_TECNICA_HOST2.md`**](./HOJA_TECNICA_HOST2.md) (Secciones 2 y 4): crear VM `.103` (Rocky Linux 10.1, `admin` + bloqueo `root`, Snapshot `Base-Limpia-Admin`), instalar Zabbix Server + MariaDB, desplegar Zabbix Agent (`:10050`) en `.100`, `.101` y `.102`, configurar triggers/alertas (respetando el firewall de `:3000` en `.101`), validar opcionalmente RAM/CPU contra `estado.html` y tomar Snapshot `Fase3-Monitoreo-Operativo`. | 1. Captura del dashboard web `http://172.19.12.103/zabbix` mostrando los 4 hosts en verde.<br>2. Captura de alertas disparadas durante las pruebas de caída.<br>3. Captura de `firewall-cmd --list-all` en `.103` y agentes.<br>4. Plantilla `zabbix_agentd.conf` sanitizada (sin PSK/claves). |
 | **Jeremy Shair Quimi Alava** | **Seguridad, Respaldos e Incidentes (Transversal)** | 1. **Verificación transversal de hardening (4 nodos):** ejecutar en `.100`–`.103` `sudo passwd -S root` (`L`), `sudo sshd -T \| grep permitrootlogin` (`no`), `getenforce` (`Enforcing`) y `sudo firewall-cmd --list-all`.<br>2. **Respaldo y prueba de restauración:** crear respaldo local `tar -czf ~/backup_fisei_$(date +%F).tar.gz /var/www/html /etc/httpd/conf.d/portal-fisei.conf` (en `srv-web-01`), eliminar/renombrar un archivo de prueba, restaurarlo desde el `.tar.gz` y confirmar que el portal sigue cargando sin errores.<br>3. **3 caídas controladas (con Deivy y Carlos):** ejecutar y cronometrar la detención y recuperación de Apache (`httpd`), API (`fisei-api`) y Postfix (`postfix`). | 1. Capturas de hardening verificado en los 4 nodos (`root L`, `Enforcing`, `firewalld`).<br>2. Captura del respaldo `.tar.gz` y de la restauración exitosa del archivo de prueba (sin subir el `.tar.gz` a GitHub).<br>3. Tabla diligenciada de incidentes (causa, hora de detección en Zabbix, acción y tiempo de recuperación). |
